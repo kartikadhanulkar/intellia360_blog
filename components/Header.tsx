@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import Image from "next/image";
 import { Gamepad2 } from "lucide-react";
 
 export default function Header() {
@@ -7,16 +8,27 @@ export default function Header() {
     <header className="site-header">
       <div className="header-inner">
         <Link href="/discover" className="brand">
-          <span className="brand-mark">
-            i<span>360</span>
-          </span>
-          <span className="brand-name">
-            intellia<span>360</span>
-          </span>
+          <Image
+            src="/intellia360-logo.jpeg"
+            alt="Intellia360"
+            width={1344}
+            height={756}
+            priority
+            sizes="(max-width: 650px) 107px, 125px"
+            className="brand-logo"
+          />
         </Link>
 
         <nav className="main-nav">
           <Link href="/discover">Blog</Link>
+
+          <a
+            href="https://intellia360.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Intellia360
+          </a>
 
           <a
             href="https://intellia360.com/intelliaplay"

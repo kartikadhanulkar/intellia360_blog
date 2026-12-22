@@ -11,7 +11,7 @@ import { articles } from "@/lib/articles";
 import type { ReactNode } from "react";
 
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
-  const tokenPattern = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
+  const tokenPattern = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\bMath Runner\b)/g;
 
   return text.split(tokenPattern).map((part, index) => {
     const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
@@ -36,6 +36,19 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
         <Link key={`${keyPrefix}-${index}`} href={url}>
           {label}
         </Link>
+      );
+    }
+
+    if (part === "Math Runner") {
+      return (
+        <a
+          key={`${keyPrefix}-${index}`}
+          href="https://intellia360.com/intelliaplay"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {part}
+        </a>
       );
     }
 
@@ -216,7 +229,9 @@ export default function ArticleBody({ article }: { article: Article }) {
         <div className="game-card-copy">
           <span className="eyebrow">CONTINUE YOUR LEARNING</span>
           <h2>{article.ctaHeading}</h2>
-          {article.ctaBody && <p>{article.ctaBody}</p>}
+          {article.ctaBody && (
+            <p>{renderInline(article.ctaBody, "article-cta-body")}</p>
+          )}
 
           <div className="cta-row">
             {article.ctas.map((cta) => (

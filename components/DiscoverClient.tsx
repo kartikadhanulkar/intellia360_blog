@@ -10,6 +10,8 @@ import {
   Sparkles,
   Gamepad2,
   ChevronRight,
+  Hourglass,
+  Command,
 } from "lucide-react";
 import { articles, categories } from "@/lib/articles";
 
@@ -100,81 +102,58 @@ export default function DiscoverClient() {
             </a>
           </div>
 
-          <div className="hero-proof">
-            <span>
-              <b>{articles.length}</b> curated articles
-            </span>
-            <i />
-            <span>
-              <b>{categories.length}</b> learning categories
-            </span>
-            <i />
-            <span>
-              <b>∞</b> ways to explore
-            </span>
-          </div>
         </div>
 
         <div className="hero-visual">
-          <div className="hero-glow" />
-
-          <div className="floating-card float-one">
-            <span className="float-symbol blue">∑</span>
-            <div>
-              <b>Think deeper</b>
-              <small>Maths & discovery</small>
+          <div className="infinite-stage" aria-hidden="true">
+            <div className="orbit-ring orbit-ring-one" />
+            <div className="orbit-ring orbit-ring-two" />
+            <span className="orbit-node node-one" />
+            <span className="orbit-node node-two" />
+            <span className="orbit-node node-three" />
+            <div className="infinity-card">
+              <span className="infinity-symbol">∞</span>
+              <span className="infinity-label">Infinite Learning</span>
             </div>
           </div>
 
-          <div className="floating-card float-two">
-            <span className="float-symbol purple">⌘</span>
-            <div>
-              <b>Build tomorrow</b>
-              <small>AI & future skills</small>
+          <div className="feature-cards">
+            <div className="feature-card feature-card-think">
+              <span className="feature-icon feature-icon-blue" aria-hidden="true">
+                <Hourglass size={20} />
+              </span>
+              <div>
+                <b>Think deeper</b>
+                <small>Math & discovery</small>
+              </div>
+            </div>
+
+            <div className="feature-card feature-card-build">
+              <span className="feature-icon feature-icon-purple" aria-hidden="true">
+                <Command size={20} />
+              </span>
+              <div>
+                <b>Build tomorrow</b>
+                <small>AI & future skills</small>
+              </div>
+            </div>
+
+            <div className="feature-card feature-card-play">
+              <span className="feature-icon feature-icon-orange" aria-hidden="true">
+                <Sparkles size={20} />
+              </span>
+              <div>
+                <b>Learn by playing</b>
+                <small>Challenges & games</small>
+              </div>
             </div>
           </div>
 
-          <div className="hero-orb">
-            <div className="orb-inner">
-              <span>i</span>
-              <b>360°</b>
-            </div>
-            <div className="orbit orbit-a" />
-            <div className="orbit orbit-b" />
-          </div>
-
-          <div className="floating-card float-three">
-            <span className="float-symbol orange">✳</span>
-            <div>
-              <b>Learn by playing</b>
-              <small>Challenges & games</small>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* QUICK STATS */}
-      <section className="quick-stats">
-        <div>
-          <b>{articles.length}</b>
-          <span>Curated articles</span>
-        </div>
-        <div>
-          <b>{categories.length}</b>
-          <span>Learning categories</span>
-        </div>
-        <div>
-          <b>04</b>
-          <span>Reader perspectives</span>
-        </div>
-        <div>
-          <b>∞</b>
-          <span>Ways to explore</span>
         </div>
       </section>
 
       {/* CATEGORIES */}
-      <section className="section-wrap" id="categories">
+      <section className="section-wrap category-section" id="categories">
         <div className="section-heading">
           <div>
             <div className="eyebrow">FIND YOUR NEXT DISCOVERY</div>
@@ -353,7 +332,12 @@ export default function DiscoverClient() {
         </p>
 
         <div className="cta-row">
-          <a href="https://intellia360.com" className="btn-primary">
+          <a
+            href="https://intellia360.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary"
+          >
             Explore Intellia360 <ArrowUpRight size={17} />
           </a>
         </div>

@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Gamepad2 } from "lucide-react";
 
 export default function Footer() {
@@ -8,12 +9,14 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-brand">
           <Link href="/discover" className="brand">
-            <span className="brand-mark">
-              i<span>360</span>
-            </span>
-            <span className="brand-name">
-              intellia<span>360</span>
-            </span>
+            <Image
+              src="/intellia360-logo.jpeg"
+              alt="Intellia360"
+              width={1344}
+              height={756}
+              sizes="(max-width: 650px) 107px, 125px"
+              className="brand-logo"
+            />
           </Link>
 
           <p>
@@ -27,6 +30,13 @@ export default function Footer() {
             <h4>Explore</h4>
             <Link href="/discover">Blog & Articles</Link>
             <a
+              href="https://intellia360.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Intellia360
+            </a>
+            <a
               href="https://intellia360.com/intelliaplay"
               target="_blank"
               rel="noopener noreferrer"
@@ -39,6 +49,20 @@ export default function Footer() {
             <h4>Learning</h4>
             <Link href="/discover">Learning Guides</Link>
             <Link href="/discover">Parent Insights</Link>
+            <a
+              href="https://intellia360.com/thinktales/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ThinkTales
+            </a>
+            <a
+              href="https://intellia360.com/schools"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Schools
+            </a>
           </div>
         </div>
 
