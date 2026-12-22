@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -6,14 +5,188 @@ import {
   BookOpen,
   CheckCircle2,
   Clock3,
-  Gamepad2,
-  Lightbulb,
-  Sparkles,
 } from "lucide-react";
 import type { Article } from "@/lib/articles";
 import { articles } from "@/lib/articles";
+import type { ReactNode } from "react";
 
-const intelliaPlayUrl = "https://intellia360.com/intelliaplay";
+function renderInline(text: string, keyPrefix: string): ReactNode[] {
+  const tokenPattern = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
+
+  return text.split(tokenPattern).map((part, index) => {
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+
+    if (linkMatch) {
+      const [, label, url] = linkMatch;
+
+      if (/^https?:\/\//i.test(url)) {
+        return (
+          <a
+            key={`${keyPrefix}-${index}`}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {label}
+          </a>
+        );
+      }
+
+      return (
+        <Link key={`${keyPrefix}-${index}`} href={url}>
+          {label}
+        </Link>
+      );
+    }
+
+    const boldMatch = part.match(/^\*\*([^*]+)\*\*$/);
+    if (boldMatch) {
+      return <strong key={`${keyPrefix}-${index}`}>{boldMatch[1]}</strong>;
+    }
+
+    return part;
+  });
+}
+
+function renderBody(body: string): ReactNode[] {
+  const lines = body.split(/\r?\n/);
+  const blocks: ReactNode[] = [];
+  let paragraphLines: string[] = [];
+  let i = 0;
+
+  const flushParagraph = () => {
+    const content = paragraphLines.join("\n").trim();
+
+    if (content) {
+      blocks.push(
+        <p key={`paragraph-${blocks.length}`} style={{ whiteSpace: "pre-line" }}>
+          {renderInline(content, `paragraph-${blocks.length}`)}
+        </p>
+      );
+    }
+
+    paragraphLines = [];
+  };
+
+  const parseCells = (line: string) =>
+    line
+      .trim()
+      .replace(/^\|/, "")
+      .replace(/\|$/, "")
+      .split("|")
+      .map((cell) => cell.trim());
+
+  const isSeparatorRow = (line: string) =>
+    line
+      .trim()
+      .replace(/^\|/, "")
+      .replace(/\|$/, "")
+      .split("|")
+      .every((cell) => /^:?-{3,}:?$/.test(cell.trim()));
+
+  while (i < lines.length) {
+    const line = lines[i].trim();
+    const nextLine = lines[i + 1]?.trim() ?? "";
+
+    // Markdown tables
+    if (line.includes("|") && nextLine.includes("|") && isSeparatorRow(nextLine)) {
+      flushParagraph();
+
+      const headers = parseCells(line);
+      i += 2;
+      const rows: string[][] = [];
+
+      while (i < lines.length && lines[i].trim().includes("|")) {
+        rows.push(parseCells(lines[i]));
+        i++;
+      }
+
+      blocks.push(
+        <div
+          key={`table-${blocks.length}`}
+          style={{ overflowX: "auto", margin: "20px 0" }}
+        >
+          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+            <thead>
+              <tr>
+                {headers.map((header, index) => (
+                  <th
+                    key={index}
+                    style={{
+                      padding: "12px",
+                      border: "1px solid #ddd",
+                      textAlign: "left",
+                    }}
+                  >
+                    {renderInline(header, `table-head-${index}`)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, rowIndex) => (
+                <tr key={rowIndex}>
+                  {headers.map((_, cellIndex) => (
+                    <td
+                      key={cellIndex}
+                      style={{
+                        padding: "12px",
+                        border: "1px solid #ddd",
+                        verticalAlign: "top",
+                      }}
+                    >
+                      {renderInline(row[cellIndex] ?? "", `table-${rowIndex}-${cellIndex}`)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+
+      continue;
+    }
+
+    // Markdown unordered and ordered lists
+    const listMatch = line.match(/^([-*]|\d+\.)\s+(.+)$/);
+    if (listMatch) {
+      flushParagraph();
+
+      const ordered = /^\d+\./.test(listMatch[1]);
+      const items: string[] = [];
+
+      while (i < lines.length) {
+        const itemMatch = lines[i].trim().match(/^([-*]|\d+\.)\s+(.+)$/);
+        if (!itemMatch || /^\d+\./.test(itemMatch[1]) !== ordered) break;
+        items.push(itemMatch[2]);
+        i++;
+      }
+
+      const ListTag = ordered ? "ol" : "ul";
+      blocks.push(
+        <ListTag key={`list-${blocks.length}`}>
+          {items.map((item, index) => (
+            <li key={index}>{renderInline(item, `list-${blocks.length}-${index}`)}</li>
+          ))}
+        </ListTag>
+      );
+
+      continue;
+    }
+
+    if (!line) {
+      flushParagraph();
+    } else {
+      paragraphLines.push(lines[i]);
+    }
+
+    i++;
+  }
+
+  flushParagraph();
+  return blocks;
+}
 
 export default function ArticleBody({ article }: { article: Article }) {
   const relatedArticles = articles
@@ -31,9 +204,40 @@ export default function ArticleBody({ article }: { article: Article }) {
   const recommendations =
     relatedArticles.length >= 2 ? relatedArticles : fallbackArticles;
 
+  const hasFinalThoughts = article.sections.some(
+    (section) => section.heading.trim().toLowerCase() === "final thoughts"
+  );
+
+  const renderArticleCta = () => (
+    article.ctaHeading &&
+    article.ctas &&
+    article.ctas.length > 0 && (
+      <div className="game-card">
+        <div className="game-card-copy">
+          <span className="eyebrow">CONTINUE YOUR LEARNING</span>
+          <h2>{article.ctaHeading}</h2>
+          {article.ctaBody && <p>{article.ctaBody}</p>}
+
+          <div className="cta-row">
+            {article.ctas.map((cta) => (
+              <a
+                key={`${cta.label}-${cta.url}`}
+                href={cta.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                {cta.label} <ArrowUpRight size={16} />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  );
+
   return (
     <main className="article-page">
-      {/* BREADCRUMB */}
       <div className="article-breadcrumb">
         <Link href="/discover">Blog</Link>
         <span>/</span>
@@ -44,24 +248,19 @@ export default function ArticleBody({ article }: { article: Article }) {
         <span>Article {String(article.id).padStart(2, "0")}</span>
       </div>
 
-      {/* ARTICLE HEADER */}
       <header className={`article-hero accent-${article.accent}`}>
         <div className="article-hero-copy">
           <span className="pill">{article.category}</span>
-
           <h1>{article.title}</h1>
           <p>{article.excerpt}</p>
 
           <div className="article-byline">
             <span className="author-avatar">i</span>
-
             <span>
               <b>Intellia360 Editorial Team</b>
               <small>Learning & Discovery</small>
             </span>
-
             <i />
-
             <span>
               <Clock3 size={14} />
               {article.readTime}
@@ -75,7 +274,6 @@ export default function ArticleBody({ article }: { article: Article }) {
         </div>
       </header>
 
-      {/* ARTICLE CONTENT */}
       <div className="article-layout">
         <aside className="article-aside">
           <div className="aside-box">
@@ -89,15 +287,6 @@ export default function ArticleBody({ article }: { article: Article }) {
               </a>
             ))}
           </div>
-
-          <div className="aside-note">
-            <Lightbulb size={18} />
-            <b>Curiosity prompt</b>
-            <p>
-              As you read, think about one way you could use this
-              idea in real life.
-            </p>
-          </div>
         </aside>
 
         <article className="article-content">
@@ -107,89 +296,42 @@ export default function ArticleBody({ article }: { article: Article }) {
           </div>
 
           {article.sections.map((section, index) => (
-            <section
-              id={`section-${index}`}
-              className="content-section"
-              key={section.heading}
-            >
-              <span className="section-index">
-                {String(index + 1).padStart(2, "0")} / EXPLORE
-              </span>
+            <div key={section.heading}>
+              {article.ctaPosition === "before-final-thoughts" &&
+                section.heading.trim().toLowerCase() === "final thoughts" &&
+                renderArticleCta()}
 
-              <h2>{section.heading}</h2>
-              <p>{section.body}</p>
+              <section id={`section-${index}`} className="content-section">
+                <span className="section-index">
+                  {String(index + 1).padStart(2, "0")} / EXPLORE
+                </span>
 
-              {section.bullets && (
-                <ul>
-                  {section.bullets.map((bullet) => (
-                    <li key={bullet}>
-                      <CheckCircle2 size={16} />
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
+                <h2>{section.heading}</h2>
+
+                {renderBody(section.body)}
+
+                {section.bullets && (
+                  <ul>
+                    {section.bullets.map((bullet) => (
+                      <li key={bullet}>
+                        <CheckCircle2 size={16} />
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {section.closing && <p>{renderInline(section.closing, `closing-${index}`)}</p>}
+              </section>
+            </div>
           ))}
 
-          {/* ACTIVITY */}
-          <div className="try-card">
-            <div className="try-card-icon">
-              <Sparkles size={21} />
-            </div>
-
-            <span className="eyebrow">
-              YOUR TURN · TRY IT YOURSELF
-            </span>
-
-            <h2>Make the idea your own.</h2>
-            <p>{article.activity}</p>
-
-            <span className="try-foot">
-              Think it through · Try a strategy · Explain what you discovered
-            </span>
-          </div>
-
-          {/* INTELLIAPLAY */}
-          <div className="game-card">
-            <div className="game-card-art">
-              <Gamepad2 size={38} />
-              <span>INTELLIAPLAY</span>
-            </div>
-
-            <div className="game-card-copy">
-              <span className="eyebrow">TAKE IT INTO PLAY</span>
-
-              <h2>{article.game}</h2>
-              <p>{article.gameDescription}</p>
-
-              <a
-                href={intelliaPlayUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
-              >
-                Explore IntelliaPlay <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </div>
-
-          {/* REFLECTION */}
-          <section className="article-faq">
-            <span className="eyebrow">KEEP EXPLORING</span>
-
-            <h2>Questions to think about</h2>
-
-            <p>
-              What is one idea from this article you would like
-              to explore further? How could you test it, explain
-              it or share it with someone else?
-            </p>
-          </section>
+          {article.ctaPosition !== "before-final-thoughts" || !hasFinalThoughts
+            ? renderArticleCta()
+            : null}
         </article>
       </div>
 
-      {/* RELATED ARTICLES */}
       {recommendations.length > 0 && (
         <section className="section-wrap">
           <div className="section-heading">
@@ -244,11 +386,8 @@ export default function ArticleBody({ article }: { article: Article }) {
         </section>
       )}
 
-      {/* CLOSING CTA */}
       <section className="article-end-cta">
-        <span className="eyebrow">
-          ONE DISCOVERY LEADS TO ANOTHER
-        </span>
+        <span className="eyebrow">ONE DISCOVERY LEADS TO ANOTHER</span>
 
         <h2>
           Where will your curiosity
