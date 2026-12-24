@@ -1687,6 +1687,37 @@ input {
   margin-bottom: 20px;
 }
 
+.game-card-with-video {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.game-card-video {
+  padding: 25px;
+}
+
+.game-card-video h3 {
+  font: 800 20px Inter, sans-serif;
+  margin: 0 0 14px;
+}
+
+.game-card-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 10px;
+}
+@media (max-width: 768px) {
+  .game-card-with-video {
+    grid-template-columns: 1fr;
+  }
+
+  .game-card-video {
+    padding: 20px;
+  }
+}
+
 /* Article FAQ and CTA */
 .article-faq {
   padding: 30px 0;
@@ -2106,6 +2137,10 @@ input {
   }
 
   .game-card {
+    grid-template-columns: 1fr;
+  }
+
+  .game-card-with-video {
     grid-template-columns: 1fr;
   }
 

@@ -12,6 +12,46 @@ import { articles } from "@/lib/articles";
 import type { ReactNode } from "react";
 
 
+
+const articleVideos: Record<string, { title: string; id: string }> = {
+  "maths-memorisation-vs-understanding": {
+    title: "Master Number Patterns & Sequences",
+    id: "-z3kQhUlKLI",
+  },
+  "maths-anxiety-in-children": {
+    title: "How to Find the Area of Rectangles",
+    id: "-z3kQhUlKLI",
+  },
+  "why-singapore-maths-is-effective": {
+    title: "How to Find the Area of Rectangles",
+    id: "-z3kQhUlKLI",
+  },
+  "ai-gamified-learning-for-kids": {
+    title: "Tug of War – The Ultimate Math Battle!",
+    id: "FPaPKkQXB20",
+  },
+  "why-children-struggle-with-mathematics": {
+    title: "Intellia Counting Numbers up to 100 – Part 1",
+    id: "JVMaTKHyx9g",
+  },
+  "growth-mindset-in-children": {
+    title: "Welcome to Intellia360 – Where Learning Becomes a Game!",
+    id: "T7tZ6GHe9KU",
+  },
+  "ai-for-kids-essential-skills": {
+    title: "Start Your Own AI-Powered Learning Centre",
+    id: "6hyYVLv8hzY",
+  },
+  "singapore-maths-curriculum-guide-parents": {
+    title: "Numbers & Counting – Reading and Writing Numbers (Part 2)",
+    id: "-h24RrzRyGI",
+  },
+  "future-of-education-classroom-2030": {
+    title: "Discover a Smarter Way to Learn with Intellia!",
+    id: "Fxcp481F7VQ",
+  },
+};
+
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const tokenPattern = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\bMath Runner\b)/g;
 
@@ -252,12 +292,13 @@ export default function ArticleBody({ article }: { article: Article }) {
   const hasFinalThoughts = article.sections.some(
     (section) => section.heading.trim().toLowerCase() === "final thoughts"
   );
+  const articleVideo = articleVideos[article.slug];
 
   const renderArticleCta = () => (
     article.ctaHeading &&
     article.ctas &&
     article.ctas.length > 0 && (
-      <div className="game-card">
+    <div className={`game-card${articleVideo ? " game-card-with-video" : ""}`}>
         <div className="game-card-copy">
           <span className="eyebrow">CONTINUE YOUR LEARNING</span>
           <h2>{article.ctaHeading}</h2>
@@ -280,6 +321,17 @@ export default function ArticleBody({ article }: { article: Article }) {
             ))}
           </div>
         </div>
+        {articleVideo && (
+          <div className="game-card-video">
+            <h3>Explore Intellia360 in Action</h3>
+            <iframe
+              src={`https://www.youtube.com/embed/${articleVideo.id}`}
+              title={articleVideo.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        )}
       </div>
     )
   );
