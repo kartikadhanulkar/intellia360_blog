@@ -406,106 +406,107 @@ Singapore Maths focuses on building understanding, developing problem-solving sk
 
   
 {
-  id: 5,
-  slug: "aeis-exam-preparation-guide",
-  title: "Moving to Singapore? A Straightforward Guide to the AEIS Exam",
-  seoTitle: "AEIS Exam Preparation: A Parent's Guide to Singapore Schools",
-  primaryKeyword: "AEIS exam preparation",
-  metaDescription: "Preparing your child for AEIS? Understand the exam, eligibility, subjects and practical preparation tips for Singapore school admission.",
-  category: categories[3].name,
-  categorySlug: "singapore-education",
-  excerpt: "Understand the AEIS pathway, examination requirements and practical preparation steps for international students moving to Singapore.",
-  audience: "Parents and families relocating to Singapore",
-  readTime: "9 min read",
-  accent: "cyan",
-  icon: "◎",
-  intro: `Planning to move to Singapore with your child? One of the biggest questions parents face is how to secure a place in a local school. For international students, the Admissions Exercise for International Students (AEIS) is an important pathway to understand.
+  
+id: 5,
+slug: "aeis-exam-preparation-guide",
+title: "Moving to Singapore? A Straightforward Guide to the AEIS Exam",
+seoTitle: "AEIS Exam Preparation: A Parent's Guide to Singapore Schools",
+primaryKeyword: "AEIS exam preparation",
+metaDescription: "Preparing your child for AEIS? Understand the exam, eligibility, subjects and practical preparation tips for Singapore school admission.",
+category: categories[3].name,
+categorySlug: "singapore-education",
+excerpt: "Understand the AEIS pathway, examination requirements and practical preparation steps for international students moving to Singapore.",
+audience: "Parents and families relocating to Singapore",
+readTime: "9 min read",
+accent: "cyan",
+icon: "◎",
+intro: `Planning to move to Singapore with your child? One of the biggest questions parents face is how to secure a place in a local school. For international students, the Admissions Exercise for International Students (AEIS) is an important pathway to understand.
 
 Whether your family already lives in Singapore or is preparing to relocate, knowing how AEIS works can help you plan your child's preparation with confidence.`,
-  sections: [
-    {
-      heading: "What Is the AEIS Exam?",
-      body: `The Admissions Exercise for International Students (AEIS) is conducted by Singapore's Ministry of Education (MOE), with registration and test administration handled by the Singapore Examinations and Assessment Board (SEAB). You can review the exercise overview and timelines directly on [SEAB – About AEIS](https://www.seab.gov.sg/aeis/about-aeis/) and [MOE – AEIS Overview](https://www.moe.gov.sg/international-students/aeis).
+sections: [
+  {
+    heading: "What Is the AEIS Exam?",
+    body: `The Admissions Exercise for International Students (**AEIS**) is conducted by Singapore's Ministry of Education (MOE), with registration and test administration handled by the Singapore Examinations and Assessment Board (SEAB). You can review the exercise overview and timelines directly on [SEAB – About AEIS](https://www.seab.gov.sg/aeis/about-aeis/) and [MOE – AEIS Overview](https://www.moe.gov.sg/international-students/aeis).
 
 It allows eligible international students to seek admission to Singapore government primary and secondary schools. AEIS covers:`,
-      bullets: [
-        "Primary: Primary 2 to Primary 5.",
-        "Secondary: Secondary 1 to Secondary 3.",
-        "Successful applicants are offered school placement based on test performance and available vacancies."
-      ],
-    },
-    {
-      heading: "What Does the AEIS Exam Test?",
-      body: `Requirements differ between primary and secondary applicants. Check [SEAB – AEIS Test Details](https://www.seab.gov.sg/aeis/test-details/) for the latest format and paper timings.
+    bullets: [
+      "Primary: Primary 2 to Primary 5.",
+      "Secondary: Secondary 1 to Secondary 3.",
+      "Successful applicants are offered school placement based on test performance and available vacancies."
+    ],
+  },
+  {
+    heading: "What Does the AEIS Exam Test?",
+    body: `Requirements differ between primary and secondary applicants. Check [SEAB – AEIS Test Details](https://www.seab.gov.sg/aeis/test-details/) for the latest format and paper timings.
 
 Primary-level applicants:`,
-      bullets: [
-        "Must meet the relevant Cambridge English Qualifications (CEQ) score requirement before applying.",
-        "Take a Mathematics test.",
-        "Prepare using the Mathematics syllabus for the level before the one they are applying for."
-      ],
-    },
-    {
-      heading: "Secondary-level applicants",
-      body: "Secondary-level applicants:",
-      bullets: [
-        "Take English and Mathematics tests.",
-        "English includes writing, comprehension, vocabulary and grammar.",
-        "Mathematics includes multiple-choice, short-answer and open-ended questions.",
-        "An important point: calculators are not allowed in the Mathematics tests, and students must show clear working for open-ended questions."
-      ],
-    },
-    {
-      heading: "5 Ways to Prepare Your Child for AEIS",
-      body: "Getting ready for AEIS requires a structured approach:",
-      bullets: [
-        "1. Understand the syllabus: Start with the official Singapore curriculum for the level before your child's intended admission level. Identify topics they already understand and areas that need more practice.",
-        "2. Strengthen Mathematics foundations: Focus on calculations, fractions, percentages, measurements, word problems and mathematical reasoning. Understanding concepts is more useful than simply memorising formulas.",
-        "3. Improve English skills: For secondary applicants, practise reading comprehension, grammar, vocabulary and composition writing. Primary applicants should also prepare early for the required CEQ qualification.",
-        "4. Practise under timed conditions: Introduce practice papers to help children manage time, understand question formats and become comfortable with examination conditions.",
-        "5. Track progress regularly: Review mistakes, identify weak topics and adjust the study plan. Consistent practice beats last-minute cramming."
-      ],
-    },
-    {
-      heading: "Common AEIS Preparation Mistakes",
-      body: "Parents should avoid:",
-      bullets: [
-        "Starting preparation too late.",
-        "Ignoring the previous-level syllabus.",
-        "Focusing only on memorisation.",
-        "Neglecting English requirements.",
-        "Practising questions without reviewing mistakes."
-      ],
-    },
-    {
-      heading: "How Can Parents Support Their Children?",
-      body: `Preparing for a new school system can feel challenging, especially when a child is also adjusting to a different country or curriculum. Set realistic daily study goals, encourage independent learning and make time for breaks. Most importantly, avoid turning every practice session into a test. Children need both academic preparation and emotional support during this transition.
+    bullets: [
+      "Must meet the relevant Cambridge English Qualifications (CEQ) score requirement before applying.",
+      "Take a Mathematics test.",
+      "Prepare using the Mathematics syllabus for the level before the one they are applying for."
+    ],
+  },
+  {
+    heading: "Secondary-level applicants",
+    body: "Secondary-level applicants:",
+    bullets: [
+      "Take English and Mathematics tests.",
+      "English includes writing, comprehension, vocabulary and grammar.",
+      "Mathematics includes multiple-choice, short-answer and open-ended questions.",
+      "An important point: calculators are not allowed in the Mathematics tests, and students must show clear working for open-ended questions."
+    ],
+  },
+  {
+    heading: "5 Ways to Prepare Your Child for AEIS",
+    body: "Getting ready for AEIS requires a structured approach:",
+    bullets: [
+      "1. Understand the syllabus: Start with the official Singapore curriculum for the level before your child's intended admission level. Identify topics they already understand and areas that need more practice.",
+      "2. Strengthen Mathematics foundations: Focus on calculations, fractions, percentages, measurements, word problems and mathematical reasoning. Understanding concepts is more useful than simply memorising formulas.",
+      "3. Improve English skills: For secondary applicants, practise reading comprehension, grammar, vocabulary and composition writing. Primary applicants should also prepare early for the required CEQ qualification.",
+      "4. Practise under timed conditions: Introduce practice papers to help children manage time, understand question formats and become comfortable with examination conditions.",
+      "5. Track progress regularly: Review mistakes, identify weak topics and adjust the study plan. Consistent practice beats last-minute cramming."
+    ],
+  },
+  {
+    heading: "Common AEIS Preparation Mistakes",
+    body: "Parents should avoid:",
+    bullets: [
+      "Starting preparation too late.",
+      "Ignoring the previous-level syllabus.",
+      "Focusing only on memorisation.",
+      "Neglecting English requirements.",
+      "Practising questions without reviewing mistakes."
+    ],
+  },
+  {
+    heading: "How Can Parents Support Their Children?",
+    body: `Preparing for a new school system can feel challenging, especially when a child is also adjusting to a different country or curriculum. Set realistic daily study goals, encourage independent learning and make time for breaks. Most importantly, avoid turning every practice session into a test. Children need both academic preparation and emotional support during this transition.
 
 Before applying, always confirm required documents and submission steps on [SEAB – AEIS Application Procedures](https://www.seab.gov.sg/aeis/application-procedures/).`,
-    },
-    {
-      heading: "Final Thoughts",
-      body: "Preparing for AEIS is about more than solving practice papers. Children need strong foundations, familiarity with the Singapore curriculum and confidence in applying what they learn. Whether your family is already in Singapore or planning a move, starting early and following a structured plan can make the transition smoother.",
-    },
-  ],
-  activity: "Create a weekly study map with topics your child already understands, topics they need to practise and questions to discuss with a teacher.",
-  game: "Math Runner",
-  gameDescription: "Use short mental-maths challenges to reinforce arithmetic skills alongside exam preparation.",
-  keywords: ["AEIS exam preparation", "AEIS Singapore", "Singapore school admission"],
-  ctaPosition: "before-final-thoughts",
-    ctaHeading: "Keep Daily Maths Practice Engaging with Intellia360",
-  ctaBody: "While past papers and formal study build exam familiarity, daily foundation-building doesn't have to feel repetitive. Explore Intellia360 for interactive mathematics lessons and IntelliaPlay for quick mental-maths, times-table and fraction games (such as Math Runner, Times Table Tower and Pizza Fraction Adventure) to keep primary maths concepts sharp alongside your child's AEIS study plan. (Note: English and CEQ preparation should be completed separately.)",
-  ctas: [
-    {
-      label: "Explore Intellia360",
-      url: "https://intellia360.com",
-    },
-    {
-      label: "Explore IntelliaPlay",
-      url: "https://intellia360.com/intelliaplay",
-    },
-  ],
-},
+  },
+  {
+    heading: "Final Thoughts",
+    body: "Preparing for AEIS is about more than solving practice papers. Children need strong foundations, familiarity with the Singapore curriculum and confidence in applying what they learn. Whether your family is already in Singapore or planning a move, starting early and following a structured plan can make the transition smoother.",
+  },
+],
+activity: "Create a weekly study map with topics your child already understands, topics they need to practise and questions to discuss with a teacher.",
+game: "Math Runner",
+gameDescription: "Use short mental-maths challenges to reinforce arithmetic skills alongside exam preparation.",
+keywords: ["AEIS exam preparation", "AEIS Singapore", "Singapore school admission"],
+ctaPosition: "before-final-thoughts",
+ctaHeading: "Keep Daily Maths Practice Engaging with Intellia360",
+ctaBody: "While past papers and formal study build exam familiarity, daily foundation-building doesn't have to feel repetitive. Explore Intellia360 for interactive mathematics lessons and IntelliaPlay for quick mental-maths, times-table and fraction games (such as Math Runner, Times Table Tower and Pizza Fraction Adventure) to keep primary maths concepts sharp alongside your child's AEIS study plan. (Note: English and CEQ preparation should be completed separately.)",
+ctas: [
+  {
+    label: "Explore Intellia360",
+    url: "https://intellia360.com",
+  },
+  {
+    label: "Explore IntelliaPlay",
+    url: "https://intellia360.com/intelliaplay",
+  },
+],
+}, 
 
 
   
