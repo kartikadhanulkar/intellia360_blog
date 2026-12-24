@@ -1361,17 +1361,6 @@ input {
   position: relative;
 }
 
-.article-hero:after {
-  content: "";
-  position: absolute;
-  width: 430px;
-  height: 430px;
-  border: 1px solid #435A7A;
-  border-radius: 50%;
-  right: -130px;
-  top: -180px;
-}
-
 .article-hero-copy {
   position: relative;
   z-index: 1;
@@ -1482,22 +1471,6 @@ input {
     linear-gradient(to right, transparent, #000 45%, #000 88%, transparent),
     linear-gradient(to bottom, transparent, #000 23%, #000 77%, transparent);
   mask-composite: intersect;
-}
-
-.article-hero-art:before,
-.article-hero-art:after {
-  content: "";
-  position: absolute;
-  width: 180px;
-  height: 180px;
-  border: 1px solid #93C5FD66;
-  border-radius: 50%;
-}
-
-.article-hero-art:after {
-  width: 135px;
-  height: 135px;
-  border-style: dashed;
 }
 
 .article-hero-art span {
