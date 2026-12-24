@@ -27,6 +27,31 @@ const mathsArticleIllustrations: Record<string, { src: string; alt: string }> = 
   },
 };
 
+const articleHeroImages: Partial<
+  Record<Article["slug"], { src: string; alt: string }>
+> = {
+  "maths-memorisation-vs-understanding": {
+    src: "/maths-learning-tutor.jpeg",
+    alt: "A tutor and child work through a maths problem together.",
+  },
+  "maths-anxiety-in-children": {
+    src: "/maths-anxiety-classroom.png",
+    alt: "A student looks anxious while working on a maths problem in class.",
+  },
+  "coding-for-kids-before-13": {
+    src: "/coding-for-kids-learning.png",
+    alt: "A child uses a computer to explore an educational game.",
+  },
+  "why-singapore-maths-is-effective": {
+    src: "/singapore-maths-principles.png",
+    alt: "A student uses visual models while learning mathematics.",
+  },
+  "aeis-exam-preparation-guide": {
+    src: "/aeis-singapore-preparation.png",
+    alt: "A student studies at home in Singapore.",
+  },
+};
+
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const tokenPattern = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\bMath Runner\b)/g;
 
@@ -267,7 +292,8 @@ export default function ArticleBody({ article }: { article: Article }) {
     (section) => section.heading.trim().toLowerCase() === "final thoughts"
   );
 
-  const usesMathsHeroImage =
+  const articleHeroImage = articleHeroImages[article.slug];
+  const usesMathsSectionIllustrations =
     article.slug === "maths-memorisation-vs-understanding";
 
   const renderArticleCta = () => (
@@ -315,7 +341,7 @@ export default function ArticleBody({ article }: { article: Article }) {
 
       <header
         className={`article-hero accent-${article.accent}${
-          usesMathsHeroImage ? " article-hero-with-photo" : ""
+          articleHeroImage ? " article-hero-with-photo" : ""
         }`}
       >
         <div className="article-hero-copy">
@@ -339,13 +365,13 @@ export default function ArticleBody({ article }: { article: Article }) {
 
         <div
           className={`article-hero-art${
-            usesMathsHeroImage ? " article-hero-photo" : ""
+            articleHeroImage ? " article-hero-photo" : ""
           }`}
         >
-          {usesMathsHeroImage ? (
+          {articleHeroImage ? (
             <Image
-              src="/maths-learning-tutor.jpeg"
-              alt="A child discussing a maths problem with a tutor"
+              src={articleHeroImage.src}
+              alt={articleHeroImage.alt}
               fill
               priority
               quality={100}
@@ -383,7 +409,7 @@ export default function ArticleBody({ article }: { article: Article }) {
           </div>
 
           {article.sections.map((section, index) => {
-            const illustration = usesMathsHeroImage
+            const illustration = usesMathsSectionIllustrations
               ? mathsArticleIllustrations[section.heading]
               : undefined;
 
