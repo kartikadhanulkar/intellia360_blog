@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -11,6 +12,69 @@ import type { Article } from "@/lib/articles";
 import { articles } from "@/lib/articles";
 import type { ReactNode } from "react";
 
+const mathsArticleIllustrations: Record<string, { src: string; alt: string }> = {
+  "7 Signs Your Child Is Memorising Maths Instead of Understanding It": {
+    src: "/maths-understanding-signs.jpeg",
+    alt: "A child thinks through a maths problem with coloured counting blocks.",
+  },
+  "Why Does Conceptual Understanding Matter?": {
+    src: "/maths-conceptual-understanding.jpeg",
+    alt: "A child explores number patterns and geometric shapes while working on maths.",
+  },
+  "4 Simple Ways Parents Can Help Children Understand Maths": {
+    src: "/maths-practical-learning.jpeg",
+    alt: "A child learns maths by building patterns with geometric blocks.",
+  },
+};
+
+const articleHeroImages: Partial<
+  Record<Article["slug"], { src: string; alt: string }>
+> = {
+  "maths-memorisation-vs-understanding": {
+    src: "/maths-learning-tutor.jpeg",
+    alt: "A tutor and child work through a maths problem together.",
+  },
+  "maths-anxiety-in-children": {
+    src: "/maths-anxiety-classroom.png",
+    alt: "A student looks anxious while working on a maths problem in class.",
+  },
+  "coding-for-kids-before-13": {
+    src: "/coding-for-kids-learning.png",
+    alt: "A child uses a computer to explore an educational game.",
+  },
+  "why-singapore-maths-is-effective": {
+    src: "/singapore-maths-principles.png",
+    alt: "A student uses visual models while learning mathematics.",
+  },
+  "aeis-exam-preparation-guide": {
+    src: "/aeis-singapore-preparation.png",
+    alt: "A student studies at home in Singapore.",
+  },
+  "ai-gamified-learning-for-kids": {
+    src: "/ai-games-learning.png",
+    alt: "A child learns with an educational game on a tablet and a friendly robot.",
+  },
+  "why-children-struggle-with-mathematics": {
+    src: "/maths-learning-gaps.png",
+    alt: "A child works through maths problems using model blocks.",
+  },
+  "growth-mindset-in-children": {
+    src: "/growth-mindset-not-yet.png",
+    alt: "A child builds a step-by-step tower of blocks while learning from mistakes.",
+  },
+  "ai-for-kids-essential-skills": {
+    src: "/ai-skills-for-kids.png",
+    alt: "A child works with a laptop surrounded by symbols for AI and creative thinking.",
+  },
+  "singapore-maths-curriculum-guide-parents": {
+    src: "/singapore-maths-adaptation.png",
+    alt: "A parent helps a child practise Singapore Maths with visual models.",
+  },
+  "future-of-education-classroom-2030": {
+    src: "/future-classroom-2030.png",
+    alt: "Children explore a future classroom with an AI assistant and digital learning tools.",
+  },
+};
 
 
 const articleVideos: Record<string, { title: string; id: string }> = {
@@ -163,7 +227,6 @@ function renderBody(body: string): ReactNode[] {
     const line = lines[i].trim();
     const nextLine = lines[i + 1]?.trim() ?? "";
 
-    // Markdown tables
     if (line.includes("|") && nextLine.includes("|") && isSeparatorRow(nextLine)) {
       flushParagraph();
 
@@ -226,7 +289,6 @@ function renderBody(body: string): ReactNode[] {
       continue;
     }
 
-    // Markdown unordered and ordered lists
     const listMatch = line.match(/^([-*]|\d+\.)\s+(.+)$/);
 
     if (listMatch) {
@@ -246,17 +308,18 @@ function renderBody(body: string): ReactNode[] {
 
       const ListTag = ordered ? "ol" : "ul";
 
-     blocks.push(
-  <ListTag key={`list-${blocks.length}`}>
-    {items.map((item, index) => (
-      <li key={index}>
-        <span>
-          {renderInline(item, `list-${blocks.length}-${index}`)}
-        </span>
-      </li>
-    ))}
-  </ListTag>
-);
+      blocks.push(
+        <ListTag key={`list-${blocks.length}`}>
+          {items.map((item, index) => (
+            <li key={index}>
+              <span>
+                {renderInline(item, `list-${blocks.length}-${index}`)}
+              </span>
+            </li>
+          ))}
+        </ListTag>
+      );
+
       continue;
     }
 
@@ -293,6 +356,10 @@ export default function ArticleBody({ article }: { article: Article }) {
     (section) => section.heading.trim().toLowerCase() === "final thoughts"
   );
   const articleVideo = articleVideos[article.slug];
+
+  const articleHeroImage = articleHeroImages[article.slug];
+  const usesMathsSectionIllustrations =
+    article.slug === "maths-memorisation-vs-understanding";
 
   const renderArticleCta = () => (
     article.ctaHeading &&
@@ -348,7 +415,11 @@ export default function ArticleBody({ article }: { article: Article }) {
         <span>Article {String(article.id).padStart(2, "0")}</span>
       </div>
 
-      <header className={`article-hero accent-${article.accent}`}>
+      <header
+        className={`article-hero accent-${article.accent}${
+          articleHeroImage ? " article-hero-with-photo" : ""
+        }`}
+      >
         <div className="article-hero-copy">
           <span className="pill">{article.category}</span>
           <h1>{article.title}</h1>
@@ -368,9 +439,27 @@ export default function ArticleBody({ article }: { article: Article }) {
           </div>
         </div>
 
-        <div className="article-hero-art">
-          <span>{article.icon}</span>
-          <small>DISCOVER · LEARN · GROW</small>
+        <div
+          className={`article-hero-art${
+            articleHeroImage ? " article-hero-photo" : ""
+          }`}
+        >
+          {articleHeroImage ? (
+            <Image
+              src={articleHeroImage.src}
+              alt={articleHeroImage.alt}
+              fill
+              priority
+              quality={100}
+              sizes="(max-width: 450px) calc(100vw - 24px), (max-width: 650px) 426px, (max-width: 900px) 52vw, (max-width: 1180px) 52vw, 614px"
+              className="article-hero-image"
+            />
+          ) : (
+            <>
+              <span>{article.icon}</span>
+              <small>DISCOVER · LEARN · GROW</small>
+            </>
+          )}
         </div>
       </header>
 
@@ -395,38 +484,57 @@ export default function ArticleBody({ article }: { article: Article }) {
             {article.intro.slice(1)}
           </div>
 
-          {article.sections.map((section, index) => (
-            <div key={section.heading}>
-              {article.ctaPosition === "before-final-thoughts" &&
-                section.heading.trim().toLowerCase() === "final thoughts" &&
-                renderArticleCta()}
+          {article.sections.map((section, index) => {
+            const illustration = usesMathsSectionIllustrations
+              ? mathsArticleIllustrations[section.heading]
+              : undefined;
 
-              <section id={`section-${index}`} className="content-section">
-                <span className="section-index">
-                  {String(index + 1).padStart(2, "0")} / EXPLORE
-                </span>
+            return (
+              <div key={section.heading}>
+                {article.ctaPosition === "before-final-thoughts" &&
+                  section.heading.trim().toLowerCase() === "final thoughts" &&
+                  renderArticleCta()}
 
-                <h2>{section.heading}</h2>
+                <section id={`section-${index}`} className="content-section">
+                  <span className="section-index">
+                    {String(index + 1).padStart(2, "0")} / EXPLORE
+                  </span>
 
-                {renderBody(section.body)}
+                  <h2>{section.heading}</h2>
 
-                {section.bullets && (
-                  <ul>
-                    {section.bullets.map((bullet) => (
-                      <li key={bullet}>
-                        <CheckCircle2 size={16} />
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
+                  {renderBody(section.body)}
+
+                  {section.bullets && (
+                    <ul>
+                      {section.bullets.map((bullet) => (
+                        <li key={bullet}>
+                          <CheckCircle2 size={16} />
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {section.closing && (
+                    <p>{renderInline(section.closing, `closing-${index}`)}</p>
+                  )}
+                </section>
+
+                {illustration && (
+                  <figure className="article-section-illustration">
+                    <Image
+                      src={illustration.src}
+                      alt={illustration.alt}
+                      width={1344}
+                      height={756}
+                      quality={100}
+                      sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1120px) 65vw, 720px"
+                    />
+                  </figure>
                 )}
-
-                {section.closing && (
-                  <p>{renderInline(section.closing, `closing-${index}`)}</p>
-                )}
-              </section>
-            </div>
-          ))}
+              </div>
+            );
+          })}
 
           {article.ctaPosition !== "before-final-thoughts" || !hasFinalThoughts
             ? renderArticleCta()
@@ -524,4 +632,3 @@ export default function ArticleBody({ article }: { article: Article }) {
     </main>
   );
 }
-

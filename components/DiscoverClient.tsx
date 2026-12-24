@@ -1,8 +1,10 @@
 
+
 "use client";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Search,
   ArrowUpRight,
@@ -101,7 +103,6 @@ export default function DiscoverClient() {
               <Gamepad2 size={17} /> Play & learn
             </a>
           </div>
-
         </div>
 
         <div className="hero-visual">
@@ -148,7 +149,6 @@ export default function DiscoverClient() {
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
@@ -174,6 +174,13 @@ export default function DiscoverClient() {
               (a) => a.categorySlug === c.slug
             ).length;
 
+            const hasCategoryImage = [
+              "parenting",
+              "ai-coding",
+              "singapore-education",
+              "future-education",
+            ].includes(c.slug);
+
             return (
               <button
                 key={c.slug}
@@ -183,17 +190,45 @@ export default function DiscoverClient() {
                     .getElementById("articles")
                     ?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className={`category-card cat-${c.color} ${["parenting", "ai-coding", "singapore-education", "future-education"].includes(c.slug) ? "category-card-image" : ""} ${c.slug === "ai-coding" ? "category-card-ai" : ""} ${c.slug === "singapore-education" ? "category-card-singapore" : ""} ${c.slug === "future-education" ? "category-card-future" : ""}`}
+                className={`category-card cat-${c.color}${
+                  c.slug === "mathematics"
+                    ? " category-card-with-thumbnail"
+                    : ""
+                }${
+                  hasCategoryImage ? " category-card-image" : ""
+                }${c.slug === "ai-coding" ? " category-card-ai" : ""}${
+                  c.slug === "singapore-education"
+                    ? " category-card-singapore"
+                    : ""
+                }${c.slug === "future-education" ? " category-card-future" : ""}`}
+                aria-label={
+                  c.slug === "mathematics"
+                    ? `${c.name}. ${c.description} ${count} articles`
+                    : undefined
+                }
               >
-          {(c.slug === "parenting" || c.slug === "ai-coding" || c.slug === "singapore-education") ? (
-  <span className="category-image-full" />
-) : (
-  <span className="category-icon">{c.icon}</span>
-)}
+                {c.slug === "mathematics" ? (
+                  <Image
+                    className="category-thumbnail"
+                    src="/mathematics-learning-thumbnail.png"
+                    alt=""
+                    fill
+                    quality={100}
+                    sizes="(max-width: 760px) 100vw, 33vw"
+                  />
+                ) : (
+                  <>
+                    {hasCategoryImage ? (
+                      <span className="category-image-full" />
+                    ) : (
+                      <span className="category-icon">{c.icon}</span>
+                    )}
 
-<span className="category-count">
-  {String(count).padStart(2, "0")} ARTICLES
-</span>
+                    <span className="category-count">
+                      {String(count).padStart(2, "0")} ARTICLES
+                    </span>
+                  </>
+                )}
 
                 <b>{c.name}</b>
                 <small>{c.description}</small>
