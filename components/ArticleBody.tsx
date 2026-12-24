@@ -50,6 +50,30 @@ const articleHeroImages: Partial<
     src: "/aeis-singapore-preparation.png",
     alt: "A student studies at home in Singapore.",
   },
+  "ai-gamified-learning-for-kids": {
+    src: "/ai-games-learning.png",
+    alt: "A child learns with an educational game on a tablet and a friendly robot.",
+  },
+  "why-children-struggle-with-mathematics": {
+    src: "/maths-learning-gaps.png",
+    alt: "A child works through maths problems using model blocks.",
+  },
+  "growth-mindset-in-children": {
+    src: "/growth-mindset-not-yet.png",
+    alt: "A child builds a step-by-step tower of blocks while learning from mistakes.",
+  },
+  "ai-for-kids-essential-skills": {
+    src: "/ai-skills-for-kids.png",
+    alt: "A child works with a laptop surrounded by symbols for AI and creative thinking.",
+  },
+  "singapore-maths-curriculum-guide-parents": {
+    src: "/singapore-maths-adaptation.png",
+    alt: "A parent helps a child practise Singapore Maths with visual models.",
+  },
+  "future-of-education-classroom-2030": {
+    src: "/future-classroom-2030.png",
+    alt: "Children explore a future classroom with an AI assistant and digital learning tools.",
+  },
 };
 
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
