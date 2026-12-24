@@ -183,13 +183,17 @@ export default function DiscoverClient() {
                     .getElementById("articles")
                     ?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className={`category-card cat-${c.color}`}
+                className={`category-card cat-${c.color} ${["parenting", "ai-coding", "singapore-education", "future-education"].includes(c.slug) ? "category-card-image" : ""} ${c.slug === "ai-coding" ? "category-card-ai" : ""} ${c.slug === "singapore-education" ? "category-card-singapore" : ""} ${c.slug === "future-education" ? "category-card-future" : ""}`}
               >
-                <span className="category-icon">{c.icon}</span>
+          {(c.slug === "parenting" || c.slug === "ai-coding" || c.slug === "singapore-education") ? (
+  <span className="category-image-full" />
+) : (
+  <span className="category-icon">{c.icon}</span>
+)}
 
-                <span className="category-count">
-                  {String(count).padStart(2, "0")} ARTICLES
-                </span>
+<span className="category-count">
+  {String(count).padStart(2, "0")} ARTICLES
+</span>
 
                 <b>{c.name}</b>
                 <small>{c.description}</small>
