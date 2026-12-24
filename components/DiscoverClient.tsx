@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useMemo, useState } from "react";
@@ -102,7 +103,6 @@ export default function DiscoverClient() {
               <Gamepad2 size={17} /> Play & learn
             </a>
           </div>
-
         </div>
 
         <div className="hero-visual">
@@ -149,7 +149,6 @@ export default function DiscoverClient() {
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
@@ -175,6 +174,13 @@ export default function DiscoverClient() {
               (a) => a.categorySlug === c.slug
             ).length;
 
+            const hasCategoryImage = [
+              "parenting",
+              "ai-coding",
+              "singapore-education",
+              "future-education",
+            ].includes(c.slug);
+
             return (
               <button
                 key={c.slug}
@@ -185,8 +191,16 @@ export default function DiscoverClient() {
                     ?.scrollIntoView({ behavior: "smooth" });
                 }}
                 className={`category-card cat-${c.color}${
-                  c.slug === "mathematics" ? " category-card-with-thumbnail" : ""
-                }`}
+                  c.slug === "mathematics"
+                    ? " category-card-with-thumbnail"
+                    : ""
+                }${
+                  hasCategoryImage ? " category-card-image" : ""
+                }${c.slug === "ai-coding" ? " category-card-ai" : ""}${
+                  c.slug === "singapore-education"
+                    ? " category-card-singapore"
+                    : ""
+                }${c.slug === "future-education" ? " category-card-future" : ""}`}
                 aria-label={
                   c.slug === "mathematics"
                     ? `${c.name}. ${c.description} ${count} articles`
@@ -204,20 +218,24 @@ export default function DiscoverClient() {
                   />
                 ) : (
                   <>
-                    <span className="category-icon">{c.icon}</span>
+                    {hasCategoryImage ? (
+                      <span className="category-image-full" />
+                    ) : (
+                      <span className="category-icon">{c.icon}</span>
+                    )}
 
                     <span className="category-count">
                       {String(count).padStart(2, "0")} ARTICLES
                     </span>
-
-                    <b>{c.name}</b>
-                    <small>{c.description}</small>
-
-                    <span className="category-arrow">
-                      <ChevronRight size={17} />
-                    </span>
                   </>
                 )}
+
+                <b>{c.name}</b>
+                <small>{c.description}</small>
+
+                <span className="category-arrow">
+                  <ChevronRight size={17} />
+                </span>
               </button>
             );
           })}
