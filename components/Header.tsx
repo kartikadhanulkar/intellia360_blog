@@ -55,6 +55,7 @@ export default function Header() {
             alt="Intellia360"
             width={1344}
             height={756}
+            quality={100}
             priority
             sizes="(max-width: 650px) 90px, 120px"
             className="brand-logo"

@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -11,6 +12,23 @@ import type { Article } from "@/lib/articles";
 import { articles } from "@/lib/articles";
 import type { ReactNode } from "react";
 
+<<<<<<< HEAD
+=======
+const mathsArticleIllustrations: Record<string, { src: string; alt: string }> = {
+  "7 Signs Your Child Is Memorising Maths Instead of Understanding It": {
+    src: "/maths-understanding-signs.jpeg",
+    alt: "A child thinks through a maths problem with coloured counting blocks.",
+  },
+  "Why Does Conceptual Understanding Matter?": {
+    src: "/maths-conceptual-understanding.jpeg",
+    alt: "A child explores number patterns and geometric shapes while working on maths.",
+  },
+  "4 Simple Ways Parents Can Help Children Understand Maths": {
+    src: "/maths-practical-learning.jpeg",
+    alt: "A child learns maths by building patterns with geometric blocks.",
+  },
+};
+>>>>>>> 4d46492 (Improve maths article imagery and category thumbnail)
 
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const tokenPattern = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\bMath Runner\b)/g;
@@ -252,6 +270,8 @@ export default function ArticleBody({ article }: { article: Article }) {
   const hasFinalThoughts = article.sections.some(
     (section) => section.heading.trim().toLowerCase() === "final thoughts"
   );
+  const usesMathsHeroImage =
+    article.slug === "maths-memorisation-vs-understanding";
 
   const renderArticleCta = () => (
     article.ctaHeading &&
@@ -296,7 +316,11 @@ export default function ArticleBody({ article }: { article: Article }) {
         <span>Article {String(article.id).padStart(2, "0")}</span>
       </div>
 
-      <header className={`article-hero accent-${article.accent}`}>
+      <header
+        className={`article-hero accent-${article.accent}${
+          usesMathsHeroImage ? " article-hero-with-photo" : ""
+        }`}
+      >
         <div className="article-hero-copy">
           <span className="pill">{article.category}</span>
           <h1>{article.title}</h1>
@@ -316,9 +340,27 @@ export default function ArticleBody({ article }: { article: Article }) {
           </div>
         </div>
 
-        <div className="article-hero-art">
-          <span>{article.icon}</span>
-          <small>DISCOVER · LEARN · GROW</small>
+        <div
+          className={`article-hero-art${
+            usesMathsHeroImage ? " article-hero-photo" : ""
+          }`}
+        >
+          {usesMathsHeroImage ? (
+            <Image
+              src="/maths-learning-tutor.jpeg"
+              alt="A child discussing a maths problem with a tutor"
+              fill
+              priority
+              quality={100}
+              sizes="(max-width: 450px) calc(100vw - 24px), (max-width: 650px) 426px, (max-width: 900px) 52vw, (max-width: 1180px) 52vw, 614px"
+              className="article-hero-image"
+            />
+          ) : (
+            <>
+              <span>{article.icon}</span>
+              <small>DISCOVER · LEARN · GROW</small>
+            </>
+          )}
         </div>
       </header>
 
@@ -343,31 +385,53 @@ export default function ArticleBody({ article }: { article: Article }) {
             {article.intro.slice(1)}
           </div>
 
-          {article.sections.map((section, index) => (
-            <div key={section.heading}>
-              {article.ctaPosition === "before-final-thoughts" &&
-                section.heading.trim().toLowerCase() === "final thoughts" &&
-                renderArticleCta()}
+          {article.sections.map((section, index) => {
+            const illustration = usesMathsHeroImage
+              ? mathsArticleIllustrations[section.heading]
+              : undefined;
 
-              <section id={`section-${index}`} className="content-section">
-                <span className="section-index">
-                  {String(index + 1).padStart(2, "0")} / EXPLORE
-                </span>
+            return (
+              <div key={section.heading}>
+                {article.ctaPosition === "before-final-thoughts" &&
+                  section.heading.trim().toLowerCase() === "final thoughts" &&
+                  renderArticleCta()}
 
-                <h2>{section.heading}</h2>
+                <section id={`section-${index}`} className="content-section">
+                  <span className="section-index">
+                    {String(index + 1).padStart(2, "0")} / EXPLORE
+                  </span>
 
-                {renderBody(section.body)}
+                  <h2>{section.heading}</h2>
 
-                {section.bullets && (
-                  <ul>
-                    {section.bullets.map((bullet) => (
-                      <li key={bullet}>
-                        <CheckCircle2 size={16} />
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
+                  {renderBody(section.body)}
+
+                  {section.bullets && (
+                    <ul>
+                      {section.bullets.map((bullet) => (
+                        <li key={bullet}>
+                          <CheckCircle2 size={16} />
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {section.closing && <p>{renderInline(section.closing, `closing-${index}`)}</p>}
+                </section>
+
+                {illustration && (
+                  <figure className="article-section-illustration">
+                    <Image
+                      src={illustration.src}
+                      alt={illustration.alt}
+                      width={1344}
+                      height={756}
+                      quality={100}
+                      sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1120px) 65vw, 720px"
+                    />
+                  </figure>
                 )}
+<<<<<<< HEAD
 
                 {section.closing && (
                   <p>{renderInline(section.closing, `closing-${index}`)}</p>
@@ -375,6 +439,11 @@ export default function ArticleBody({ article }: { article: Article }) {
               </section>
             </div>
           ))}
+=======
+              </div>
+            );
+          })}
+>>>>>>> 4d46492 (Improve maths article imagery and category thumbnail)
 
           {article.ctaPosition !== "before-final-thoughts" || !hasFinalThoughts
             ? renderArticleCta()

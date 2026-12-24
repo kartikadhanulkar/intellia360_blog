@@ -3,6 +3,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Search,
   ArrowUpRight,
@@ -183,20 +184,40 @@ export default function DiscoverClient() {
                     .getElementById("articles")
                     ?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className={`category-card cat-${c.color}`}
+                className={`category-card cat-${c.color}${
+                  c.slug === "mathematics" ? " category-card-with-thumbnail" : ""
+                }`}
+                aria-label={
+                  c.slug === "mathematics"
+                    ? `${c.name}. ${c.description} ${count} articles`
+                    : undefined
+                }
               >
-                <span className="category-icon">{c.icon}</span>
+                {c.slug === "mathematics" ? (
+                  <Image
+                    className="category-thumbnail"
+                    src="/mathematics-learning-thumbnail.png"
+                    alt=""
+                    fill
+                    quality={100}
+                    sizes="(max-width: 760px) 100vw, 33vw"
+                  />
+                ) : (
+                  <>
+                    <span className="category-icon">{c.icon}</span>
 
-                <span className="category-count">
-                  {String(count).padStart(2, "0")} ARTICLES
-                </span>
+                    <span className="category-count">
+                      {String(count).padStart(2, "0")} ARTICLES
+                    </span>
 
-                <b>{c.name}</b>
-                <small>{c.description}</small>
+                    <b>{c.name}</b>
+                    <small>{c.description}</small>
 
-                <span className="category-arrow">
-                  <ChevronRight size={17} />
-                </span>
+                    <span className="category-arrow">
+                      <ChevronRight size={17} />
+                    </span>
+                  </>
+                )}
               </button>
             );
           })}

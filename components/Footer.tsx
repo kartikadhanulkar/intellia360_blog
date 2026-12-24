@@ -80,6 +80,7 @@ export default function Footer() {
             alt="Intellia360"
             width={1344}
             height={756}
+            quality={100}
             sizes="94px"
             className="footer-logo-image"
           />
