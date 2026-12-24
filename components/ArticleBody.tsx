@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -10,8 +11,18 @@ import type { Article } from "@/lib/articles";
 import { articles } from "@/lib/articles";
 import type { ReactNode } from "react";
 
+
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const tokenPattern = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\bMath Runner\b)/g;
+
+  const externalLinkStyle = {
+    color: "#123B66",
+    textDecoration: "underline",
+    textDecorationThickness: "1px",
+    textUnderlineOffset: "3px",
+    fontWeight: 600,
+    cursor: "pointer",
+  } as const;
 
   return text.split(tokenPattern).map((part, index) => {
     const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
@@ -26,15 +37,20 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
+            style={externalLinkStyle}
           >
-            {label}
+            {label}↗
           </a>
         );
       }
 
       return (
-        <Link key={`${keyPrefix}-${index}`} href={url}>
-          {label}
+        <Link
+          key={`${keyPrefix}-${index}`}
+          href={url}
+          style={externalLinkStyle}
+        >
+          {label}↗
         </Link>
       );
     }
@@ -46,6 +62,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
           href="https://intellia360.com/intelliaplay"
           target="_blank"
           rel="noopener noreferrer"
+          style={externalLinkStyle}
         >
           {part}
         </a>
@@ -53,8 +70,13 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
     }
 
     const boldMatch = part.match(/^\*\*([^*]+)\*\*$/);
+
     if (boldMatch) {
-      return <strong key={`${keyPrefix}-${index}`}>{boldMatch[1]}</strong>;
+      return (
+        <strong key={`${keyPrefix}-${index}`}>
+          {boldMatch[1]}
+        </strong>
+      );
     }
 
     return part;
@@ -148,7 +170,10 @@ function renderBody(body: string): ReactNode[] {
                         verticalAlign: "top",
                       }}
                     >
-                      {renderInline(row[cellIndex] ?? "", `table-${rowIndex}-${cellIndex}`)}
+                      {renderInline(
+                        row[cellIndex] ?? "",
+                        `table-${rowIndex}-${cellIndex}`
+                      )}
                     </td>
                   ))}
                 </tr>
@@ -163,6 +188,7 @@ function renderBody(body: string): ReactNode[] {
 
     // Markdown unordered and ordered lists
     const listMatch = line.match(/^([-*]|\d+\.)\s+(.+)$/);
+
     if (listMatch) {
       flushParagraph();
 
@@ -171,20 +197,26 @@ function renderBody(body: string): ReactNode[] {
 
       while (i < lines.length) {
         const itemMatch = lines[i].trim().match(/^([-*]|\d+\.)\s+(.+)$/);
+
         if (!itemMatch || /^\d+\./.test(itemMatch[1]) !== ordered) break;
+
         items.push(itemMatch[2]);
         i++;
       }
 
       const ListTag = ordered ? "ol" : "ul";
-      blocks.push(
-        <ListTag key={`list-${blocks.length}`}>
-          {items.map((item, index) => (
-            <li key={index}>{renderInline(item, `list-${blocks.length}-${index}`)}</li>
-          ))}
-        </ListTag>
-      );
 
+     blocks.push(
+  <ListTag key={`list-${blocks.length}`}>
+    {items.map((item, index) => (
+      <li key={index}>
+        <span>
+          {renderInline(item, `list-${blocks.length}-${index}`)}
+        </span>
+      </li>
+    ))}
+  </ListTag>
+);
       continue;
     }
 
@@ -229,6 +261,7 @@ export default function ArticleBody({ article }: { article: Article }) {
         <div className="game-card-copy">
           <span className="eyebrow">CONTINUE YOUR LEARNING</span>
           <h2>{article.ctaHeading}</h2>
+
           {article.ctaBody && (
             <p>{renderInline(article.ctaBody, "article-cta-body")}</p>
           )}
@@ -336,7 +369,9 @@ export default function ArticleBody({ article }: { article: Article }) {
                   </ul>
                 )}
 
-                {section.closing && <p>{renderInline(section.closing, `closing-${index}`)}</p>}
+                {section.closing && (
+                  <p>{renderInline(section.closing, `closing-${index}`)}</p>
+                )}
               </section>
             </div>
           ))}
@@ -437,3 +472,4 @@ export default function ArticleBody({ article }: { article: Article }) {
     </main>
   );
 }
+
