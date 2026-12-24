@@ -12,8 +12,6 @@ import type { Article } from "@/lib/articles";
 import { articles } from "@/lib/articles";
 import type { ReactNode } from "react";
 
-<<<<<<< HEAD
-=======
 const mathsArticleIllustrations: Record<string, { src: string; alt: string }> = {
   "7 Signs Your Child Is Memorising Maths Instead of Understanding It": {
     src: "/maths-understanding-signs.jpeg",
@@ -28,7 +26,6 @@ const mathsArticleIllustrations: Record<string, { src: string; alt: string }> = 
     alt: "A child learns maths by building patterns with geometric blocks.",
   },
 };
->>>>>>> 4d46492 (Improve maths article imagery and category thumbnail)
 
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const tokenPattern = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\bMath Runner\b)/g;
@@ -141,7 +138,6 @@ function renderBody(body: string): ReactNode[] {
     const line = lines[i].trim();
     const nextLine = lines[i + 1]?.trim() ?? "";
 
-    // Markdown tables
     if (line.includes("|") && nextLine.includes("|") && isSeparatorRow(nextLine)) {
       flushParagraph();
 
@@ -204,7 +200,6 @@ function renderBody(body: string): ReactNode[] {
       continue;
     }
 
-    // Markdown unordered and ordered lists
     const listMatch = line.match(/^([-*]|\d+\.)\s+(.+)$/);
 
     if (listMatch) {
@@ -224,17 +219,18 @@ function renderBody(body: string): ReactNode[] {
 
       const ListTag = ordered ? "ol" : "ul";
 
-     blocks.push(
-  <ListTag key={`list-${blocks.length}`}>
-    {items.map((item, index) => (
-      <li key={index}>
-        <span>
-          {renderInline(item, `list-${blocks.length}-${index}`)}
-        </span>
-      </li>
-    ))}
-  </ListTag>
-);
+      blocks.push(
+        <ListTag key={`list-${blocks.length}`}>
+          {items.map((item, index) => (
+            <li key={index}>
+              <span>
+                {renderInline(item, `list-${blocks.length}-${index}`)}
+              </span>
+            </li>
+          ))}
+        </ListTag>
+      );
+
       continue;
     }
 
@@ -270,6 +266,7 @@ export default function ArticleBody({ article }: { article: Article }) {
   const hasFinalThoughts = article.sections.some(
     (section) => section.heading.trim().toLowerCase() === "final thoughts"
   );
+
   const usesMathsHeroImage =
     article.slug === "maths-memorisation-vs-understanding";
 
@@ -416,7 +413,9 @@ export default function ArticleBody({ article }: { article: Article }) {
                     </ul>
                   )}
 
-                  {section.closing && <p>{renderInline(section.closing, `closing-${index}`)}</p>}
+                  {section.closing && (
+                    <p>{renderInline(section.closing, `closing-${index}`)}</p>
+                  )}
                 </section>
 
                 {illustration && (
@@ -431,19 +430,9 @@ export default function ArticleBody({ article }: { article: Article }) {
                     />
                   </figure>
                 )}
-<<<<<<< HEAD
-
-                {section.closing && (
-                  <p>{renderInline(section.closing, `closing-${index}`)}</p>
-                )}
-              </section>
-            </div>
-          ))}
-=======
               </div>
             );
           })}
->>>>>>> 4d46492 (Improve maths article imagery and category thumbnail)
 
           {article.ctaPosition !== "before-final-thoughts" || !hasFinalThoughts
             ? renderArticleCta()
@@ -541,4 +530,3 @@ export default function ArticleBody({ article }: { article: Article }) {
     </main>
   );
 }
-
