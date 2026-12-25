@@ -1682,7 +1682,11 @@ input {
 .article-hero-copy {
   position: relative;
   z-index: 2;
+
   width: 52%;
+
+  width: 55%;
+
   max-width: 620px;
 }
 
@@ -1759,6 +1763,7 @@ input {
 
 .article-hero-photo {
   position: absolute;
+
   top: 50%;
   right: 0;
   left: auto;
@@ -1769,10 +1774,22 @@ input {
   margin: 0;
   overflow: hidden;
   background: transparent;
+
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: none;
+
   border: 0;
   border-radius: 18px;
   box-shadow: none;
+
   z-index: 1;
+
+  z-index: 0;
+
   display: block;
 }
 
@@ -1784,7 +1801,11 @@ input {
   left: 0;
   width: 24%;
   z-index: 1;
+
   background: linear-gradient(90deg, #101827 0%, rgba(16, 24, 39, .72) 24%, rgba(16, 24, 39, .22) 62%, transparent 100%);
+
+  background: linear-gradient(90deg, #101827 0%, rgba(16, 24, 39, .98) 30%, rgba(16, 24, 39, .9) 42%, rgba(16, 24, 39, .58) 55%, rgba(16, 24, 39, .14) 73%, transparent 86%);
+
   pointer-events: none;
 }
 
@@ -1793,8 +1814,13 @@ input {
 }
 
 .article-hero-image {
+
   object-fit: contain;
   object-position: center;
+
+  object-fit: cover;
+  object-position: center center;
+
 }
 
 .article-hero-art span {
@@ -2211,11 +2237,15 @@ input {
   }
 
   .article-hero-copy {
+
     width: 56%;
   }
 
   .article-hero-photo {
     width: 58%;
+
+    width: 63%;
+
   }
 
   .article-hero h1 {
@@ -2612,22 +2642,31 @@ input {
 
   .article-hero-with-photo .article-hero-photo {
     position: relative;
+
     top: auto;
     right: auto;
     left: auto;
     transform: none;
     height: auto;
     aspect-ratio: 16 / 9;
+
+    inset: auto;
+    height: clamp(210px, 58vw, 280px);
+
     width: calc(100% + 44px);
     margin: 0 -22px;
     z-index: 1;
   }
 
   .article-hero-with-photo .article-hero-photo:before {
+
     inset: 0 0 auto;
     width: 100%;
     height: 22%;
     background: linear-gradient(180deg, #101827 0%, rgba(16, 24, 39, .62) 22%, rgba(16, 24, 39, .16) 62%, transparent 100%);
+
+    background: linear-gradient(to bottom, #101827 0%, rgba(16, 24, 39, .72) 10%, rgba(16, 24, 39, .18) 38%, transparent 58%);
+
   }
 
   .article-hero-image {
