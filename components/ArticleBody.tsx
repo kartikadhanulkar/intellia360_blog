@@ -12,18 +12,168 @@ import type { Article } from "@/lib/articles";
 import { articles } from "@/lib/articles";
 import type { ReactNode } from "react";
 
-const mathsArticleIllustrations: Record<string, { src: string; alt: string }> = {
-  "7 Signs Your Child Is Memorising Maths Instead of Understanding It": {
-    src: "/maths-understanding-signs.jpeg",
-    alt: "A child thinks through a maths problem with coloured counting blocks.",
+type ArticleSectionIllustration = { src: string; alt: string };
+
+const articleSectionIllustrations: Partial<
+  Record<Article["slug"], Record<string, ArticleSectionIllustration>>
+> = {
+  "maths-memorisation-vs-understanding": {
+    "7 Signs Your Child Is Memorising Maths Instead of Understanding It": {
+      src: "/images/articles/article-content/Article 1/art 1(1).jpeg",
+      alt: "A child pauses over a maths worksheet while thinking through shapes and number blocks.",
+    },
+    "Why Does Conceptual Understanding Matter?": {
+      src: "/images/articles/article-content/Article 1/art 1(2).jpeg",
+      alt: "A child studies a maths problem with coloured manipulatives and a workbook.",
+    },
+    "4 Simple Ways Parents Can Help Children Understand Maths": {
+      src: "/images/articles/article-content/Article 1/art 1(3).jpeg",
+      alt: "A child builds geometric patterns with hands-on maths blocks.",
+    },
   },
-  "Why Does Conceptual Understanding Matter?": {
-    src: "/maths-conceptual-understanding.jpeg",
-    alt: "A child explores number patterns and geometric shapes while working on maths.",
+  "maths-anxiety-in-children": {
+    "Why Do Children Develop a Fear of Maths?": {
+      src: "/images/articles/article-content/Article 2/art 2 (1).jpeg",
+      alt: "A child looks worried while working through a maths worksheet alone.",
+    },
+    "5 Signs Your Child May Have Maths Anxiety": {
+      src: "/images/articles/article-content/Article 2/art 2 (2).jpeg",
+      alt: "A parent reassures a child who is struggling with maths homework.",
+    },
+    "5 Simple Ways Parents Can Build Maths Confidence": {
+      src: "/images/articles/article-content/Article 2/art 2 (3).jpeg",
+      alt: "A parent and child practise maths together with coloured manipulatives.",
+    },
   },
-  "4 Simple Ways Parents Can Help Children Understand Maths": {
-    src: "/maths-practical-learning.jpeg",
-    alt: "A child learns maths by building patterns with geometric blocks.",
+  "coding-for-kids-before-13": {
+    "5 Reasons Children Should Learn Coding": {
+      src: "/images/articles/article-content/Article 3/art 3 (1).jpeg",
+      alt: "A child explores coding on a laptop at home.",
+    },
+    "How Can Parents Introduce Coding?": {
+      src: "/images/articles/article-content/Article 3/art 3 (2).jpeg",
+      alt: "A child studies visual coding patterns on a laptop.",
+    },
+    "What Is the Right Age to Start Coding?": {
+      src: "/images/articles/article-content/Article 3/art 3 (3).jpeg",
+      alt: "A teacher introduces coding concepts to a classroom of children.",
+    },
+  },
+  "why-singapore-maths-is-effective": {
+    "1. Understanding Before Memorising": {
+      src: "/images/articles/article-content/Article 4/art 4 (1).jpeg",
+      alt: "A student learns maths concepts by arranging concrete blocks.",
+    },
+    "2. Learning Through Visuals": {
+      src: "/images/articles/article-content/Article 4/art 4 (2).jpeg",
+      alt: "A student writes and draws visual maths models in a workbook.",
+    },
+    "3. Moving from Simple to Complex": {
+      src: "/images/articles/article-content/Article 4/art 4 (3).jpeg",
+      alt: "A parent and child explore geometric shapes with hands-on pieces.",
+    },
+    "4. Focus on Problem-Solving": {
+      src: "/images/articles/article-content/Article 4/art 4 (4).jpeg",
+      alt: "A student uses a tablet to explore visual maths problems.",
+    },
+  },
+  "aeis-exam-preparation-guide": {
+    "5 Ways to Prepare Your Child for AEIS": {
+      src: "/images/articles/article-content/Article 5/art 5 (1).jpeg",
+      alt: "A student prepares for an exam with maths books and practice papers.",
+    },
+    "How Can Parents Support Their Children?": {
+      src: "/images/articles/article-content/Article 5/art 5 (2).jpeg",
+      alt: "A parent supports a student arriving at a Singapore school.",
+    },
+    "What Is the AEIS Exam?": {
+      src: "/images/articles/article-content/Article 5/art 5 (3).jpeg",
+      alt: "Students walk together through a school campus.",
+    },
+  },
+  "ai-gamified-learning-for-kids": {
+    "What Is AI-Powered Gamified Learning?": {
+      src: "/images/articles/article-content/Article 6/art 6 (1).jpeg",
+      alt: "A child explores an interactive learning game with an AI assistant.",
+    },
+    "5 Ways AI and Gamification Can Improve Learning": {
+      src: "/images/articles/article-content/Article 6/art 6 (2).jpeg",
+      alt: "A student practises a learning game on a tablet.",
+    },
+    "What Should Parents Look for in an AI Learning Platform?": {
+      src: "/images/articles/article-content/Article 6/art 6 (3).jpeg",
+      alt: "A child uses a computer with an AI learning companion.",
+    },
+  },
+  "why-children-struggle-with-mathematics": {
+    "1. Weak Number Sense": {
+      src: "/images/articles/article-content/Article 7/art 7 (1).jpeg",
+      alt: "A child builds a structure with blocks while exploring numbers and patterns.",
+    },
+    "2. Difficulty Understanding Place Value": {
+      src: "/images/articles/article-content/Article 7/art 7 (2).jpeg",
+      alt: "A parent guides a child through a hands-on maths activity with blocks.",
+    },
+    "More Practice Isn't Always the Answer": {
+      src: "/images/articles/article-content/Article 7/art 7 (3).jpeg",
+      alt: "A child experiments with geometric blocks instead of repeating worksheets.",
+    },
+  },
+  "growth-mindset-in-children": {
+    "What Is a Growth Mindset?": {
+      src: "/images/articles/article-content/Article 8/art 8 (1).jpeg",
+      alt: "A child feels frustrated while working through a challenging puzzle.",
+    },
+    "5 Ways Parents Can Build a Growth Mindset": {
+      src: "/images/articles/article-content/Article 8/art 8 (2).jpeg",
+      alt: "A child keeps experimenting with blocks to solve a problem.",
+    },
+    "Can Interactive Learning Encourage a Growth Mindset?": {
+      src: "/images/articles/article-content/Article 8/art 8 (3).jpeg",
+      alt: "A grandparent helps a child build shapes with learning blocks.",
+    },
+  },
+  "ai-for-kids-essential-skills": {
+    "What Is AI? A Simple Explanation for Children": {
+      src: "/images/articles/article-content/Article 9/art 9 (1).jpeg",
+      alt: "A child uses creative digital tools alongside an AI assistant.",
+    },
+    "5 Important AI Skills Children Should Learn": {
+      src: "/images/articles/article-content/Article 9/art 9 (2).jpeg",
+      alt: "A student explores an interactive AI learning activity in class.",
+    },
+    "How Can Parents Introduce AI to Children?": {
+      src: "/images/articles/article-content/Article 9/art 9 (3).jpeg",
+      alt: "Children explore a garden together with a digital learning device.",
+    },
+  },
+  "singapore-maths-curriculum-guide-parents": {
+    "1. Understanding Singapore's Mathematics Curriculum": {
+      src: "/images/articles/article-content/Article 10/art 10(1).jpeg",
+      alt: "Students work with maths models in a Singapore classroom.",
+    },
+    "2. Signature Methods Your Child Will Meet": {
+      src: "/images/articles/article-content/Article 10/art 10(2).jpeg",
+      alt: "Classmates collaborate on visual maths activities at their desks.",
+    },
+    "4. How Parents Can Prepare Before Moving": {
+      src: "/images/articles/article-content/Article 10/art 10 (3).jpeg",
+      alt: "A parent and child use everyday shopping to practise maths.",
+    },
+  },
+  "future-of-education-classroom-2030": {
+    "3. Collaborative Quests Replacing Solo Drills": {
+      src: "/images/articles/article-content/Article 11/art 11 ( 1).jpeg",
+      alt: "Children collaborate around a hands-on activity in a future classroom.",
+    },
+    "2. AI as an Everyday Learning Assistant": {
+      src: "/images/articles/article-content/Article 11/art 11 (2).jpeg",
+      alt: "A student uses a tablet with an AI learning assistant.",
+    },
+    "4. Virtual and Augmented Reality Classrooms": {
+      src: "/images/articles/article-content/Article 11/art 11 (3).jpeg",
+      alt: "Students explore a high-tech greenhouse with a tablet.",
+    },
   },
 };
 
@@ -369,9 +519,6 @@ export default function ArticleBody({ article }: { article: Article }) {
   const articleVideo = articleVideos[article.slug];
 
   const articleHeroImage = articleHeroImages[article.slug];
-  const usesMathsSectionIllustrations =
-    article.slug === "maths-memorisation-vs-understanding";
-
   const renderArticleCta = () => (
     article.ctaHeading &&
     article.ctas &&
@@ -496,9 +643,8 @@ export default function ArticleBody({ article }: { article: Article }) {
           </div>
 
           {article.sections.map((section, index) => {
-            const illustration = usesMathsSectionIllustrations
-              ? mathsArticleIllustrations[section.heading]
-              : undefined;
+            const illustration =
+              articleSectionIllustrations[article.slug]?.[section.heading];
 
             return (
               <div key={section.heading}>
