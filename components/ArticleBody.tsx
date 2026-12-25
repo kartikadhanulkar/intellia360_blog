@@ -181,48 +181,48 @@ const articleHeroImages: Partial<
   Record<Article["slug"], { src: string; alt: string }>
 > = {
   "maths-memorisation-vs-understanding": {
-    src: "/maths-learning-tutor.jpeg",
-    alt: "A tutor and child work through a maths problem together.",
+    src: "/images/articles/Banner_images/article Banner 1.jpeg",
+    alt: "A parent helps a child reason through a maths question.",
   },
   "maths-anxiety-in-children": {
-    src: "/maths-anxiety-classroom.png",
+    src: "/images/articles/Banner_images/article Banner 2.jpeg",
     alt: "A student looks anxious while working on a maths problem in class.",
   },
   "coding-for-kids-before-13": {
-    src: "/coding-for-kids-learning.png",
-    alt: "A child uses a computer to explore an educational game.",
+    src: "/images/articles/Banner_images/article Banner 3.jpeg",
+    alt: "A child explores a coding project on a computer.",
   },
   "why-singapore-maths-is-effective": {
-    src: "/singapore-maths-principles.png",
+    src: "/images/articles/Banner_images/article Banner 4.jpeg",
     alt: "A student uses visual models while learning mathematics.",
   },
   "aeis-exam-preparation-guide": {
-    src: "/aeis-singapore-preparation.png",
-    alt: "A student studies at home in Singapore.",
+    src: "/images/articles/Banner_images/article Banner 5.jpeg",
+    alt: "A student studies at home while preparing for school in Singapore.",
   },
   "ai-gamified-learning-for-kids": {
-    src: "/ai-games-learning.png",
-    alt: "A child learns with an educational game on a tablet and a friendly robot.",
+    src: "/images/articles/Banner_images/article Banner 6.jpeg",
+    alt: "Two children explore an interactive learning game together.",
   },
   "why-children-struggle-with-mathematics": {
-    src: "/maths-learning-gaps.png",
-    alt: "A child works through maths problems using model blocks.",
+    src: "/images/articles/Banner_images/article Banner 7.jpeg",
+    alt: "A child works through a maths problem with blocks and shapes.",
   },
   "growth-mindset-in-children": {
-    src: "/growth-mindset-not-yet.png",
-    alt: "A child builds a step-by-step tower of blocks while learning from mistakes.",
+    src: "/images/articles/Banner_images/article Banner 8.jpeg",
+    alt: "A child experiments with a geometric puzzle.",
   },
   "ai-for-kids-essential-skills": {
-    src: "/ai-skills-for-kids.png",
-    alt: "A child works with a laptop surrounded by symbols for AI and creative thinking.",
+    src: "/images/articles/Banner_images/article Banner 9.jpeg",
+    alt: "A child explores AI concepts using digital learning tools.",
   },
   "singapore-maths-curriculum-guide-parents": {
-    src: "/singapore-maths-adaptation.png",
+    src: "/images/articles/Banner_images/article Banner 10.jpeg",
     alt: "A parent helps a child practise Singapore Maths with visual models.",
   },
   "future-of-education-classroom-2030": {
-    src: "/future-classroom-2030.png",
-    alt: "Children explore a future classroom with an AI assistant and digital learning tools.",
+    src: "/images/articles/Banner_images/article Banner 11.jpeg",
+    alt: "Children explore an interactive learning experience in a future classroom.",
   },
 };
 
@@ -609,7 +609,7 @@ export default function ArticleBody({ article }: { article: Article }) {
               fill
               priority
               quality={100}
-              sizes="(max-width: 450px) calc(100vw - 24px), (max-width: 650px) 426px, (max-width: 900px) 52vw, (max-width: 1180px) 52vw, 614px"
+              sizes="(max-width: 650px) calc(100vw - 24px), (max-width: 900px) calc(100vw - 36px), (max-width: 1236px) calc(100vw - 36px), 1180px"
               className="article-hero-image"
             />
           ) : (
