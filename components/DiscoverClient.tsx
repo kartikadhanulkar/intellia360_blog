@@ -2,18 +2,22 @@
 
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
   Search,
   ArrowUpRight,
+  ChevronLeft,
   Clock3,
   Sparkles,
   Gamepad2,
   ChevronRight,
   Hourglass,
   Command,
+  Lightbulb,
+  Puzzle,
+  Sigma,
 } from "lucide-react";
 import { articles, categories } from "@/lib/articles";
 
@@ -29,7 +33,7 @@ const articleThumbnails: Record<number, string> = {
   7: "/images/articles/article_thumbnails/maths-gaps.png",
   8: "/images/articles/article_thumbnails/icant-not yet.png",
   9: "/images/articles/article_thumbnails/ai-literacy.png",
-  10: "/images/articles/article_thumbnails/Singapore-%20curriculum.png",
+  10: "/images/articles/article_thumbnails/Singapore- curriculum.png",
   11: "/images/articles/article_thumbnails/future-classroom.png",
 };
 
@@ -80,6 +84,10 @@ function ArticleCard({ a }: { a: (typeof articles)[number] }) {
 export default function DiscoverClient() {
   const [active, setActive] = useState("all");
   const [query, setQuery] = useState("");
+  const [featuredIndex, setFeaturedIndex] = useState(0);
+  const [isFeaturedHovered, setIsFeaturedHovered] = useState(false);
+  const [isFeaturedFocused, setIsFeaturedFocused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   const filtered = useMemo(
     () =>
@@ -93,7 +101,37 @@ export default function DiscoverClient() {
     [active, query]
   );
 
-  const featuredArticle = articles[0];
+  const featuredArticle = articles[featuredIndex];
+  const isFeaturedPaused =
+    isFeaturedHovered || isFeaturedFocused || prefersReducedMotion;
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+    const updateMotionPreference = () => {
+      setPrefersReducedMotion(motionPreference.matches);
+    };
+
+    updateMotionPreference();
+    motionPreference.addEventListener("change", updateMotionPreference);
+    return () =>
+      motionPreference.removeEventListener("change", updateMotionPreference);
+  }, []);
+
+  useEffect(() => {
+    if (isFeaturedPaused || articles.length < 2) return;
+
+    const timeoutId = window.setTimeout(() => {
+      setFeaturedIndex((currentIndex) => (currentIndex + 1) % articles.length);
+    }, 5000);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [featuredIndex, isFeaturedPaused]);
+
+  const selectFeaturedArticle = (index: number) => {
+    setFeaturedIndex((index + articles.length) % articles.length);
+  };
 
   return (
     <main>
@@ -101,13 +139,14 @@ export default function DiscoverClient() {
       <section className="discover-hero">
         <div className="hero-copy">
           <div className="eyebrow">
-            <Sparkles size={14} /> THE INTELLIA360 DISCOVERY HUB
+            <Sparkles size={14} />
+            <span>THE INTELLIA360 DISCOVERY HUB</span>
           </div>
 
           <h1>
-            Curiosity is the
+            <span className="hero-heading-first">Curiosity is the</span>
             <br />
-            <span>start of everything.</span>
+            <span className="hero-heading-second">start of everything.</span>
           </h1>
 
           <p>
@@ -133,6 +172,26 @@ export default function DiscoverClient() {
             <span className="orbit-node node-one" />
             <span className="orbit-node node-two" />
             <span className="orbit-node node-three" />
+            <span className="hero-planet" />
+            <Sigma
+              className="hero-decoration hero-decoration-sigma"
+              size={30}
+            />
+            <Lightbulb
+              className="hero-decoration hero-decoration-lightbulb"
+              size={32}
+            />
+            <Puzzle
+              className="hero-decoration hero-decoration-puzzle"
+              size={34}
+            />
+            <Sparkles
+              className="hero-decoration hero-decoration-sparkle"
+              size={24}
+            />
+            <span className="hero-math-symbol math-symbol-two">2</span>
+            <span className="hero-math-symbol math-symbol-times">×</span>
+            <span className="hero-math-symbol math-symbol-three">3</span>
             <div className="infinity-card">
               <span className="infinity-symbol">∞</span>
               <span className="infinity-label">Infinite Learning</span>
@@ -231,7 +290,7 @@ export default function DiscoverClient() {
                 {c.slug === "mathematics" ? (
                   <Image
                     className="category-thumbnail"
-                    src="/mathematics-learning-thumbnail.png"
+                    src="/images/articles/categories/mathematics-and-learning-thumbnail.png"
                     alt=""
                     fill
                     quality={100}
@@ -265,14 +324,52 @@ export default function DiscoverClient() {
 
       {/* FEATURED ARTICLE */}
       {featuredArticle && (
-        <section className="featured-section">
+        <section
+          className="featured-section"
+          id="featured-article-carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Editor's Pick"
+          onMouseEnter={() => setIsFeaturedHovered(true)}
+          onMouseLeave={() => setIsFeaturedHovered(false)}
+          onFocus={() => setIsFeaturedFocused(true)}
+          onBlur={(event) => {
+            const nextTarget = event.relatedTarget;
+            if (
+              !(nextTarget instanceof Node) ||
+              !event.currentTarget.contains(nextTarget)
+            ) {
+              setIsFeaturedFocused(false);
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") {
+              event.preventDefault();
+              selectFeaturedArticle(featuredIndex - 1);
+            } else if (event.key === "ArrowRight") {
+              event.preventDefault();
+              selectFeaturedArticle(featuredIndex + 1);
+            }
+          }}
+        >
           <div className="featured-label">
             <Sparkles size={15} /> EDITOR'S PICK
           </div>
 
-          <div className="featured-content">
-            <div>
-              <span className="pill">FEATURED ARTICLE</span>
+          <div
+            className="featured-content"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`Article ${featuredIndex + 1} of ${articles.length}`}
+            id={`featured-slide-${featuredArticle.id}`}
+          >
+            <div
+              className="featured-copy featured-slide"
+              key={`copy-${featuredArticle.id}`}
+              aria-live={isFeaturedPaused ? "polite" : "off"}
+              aria-atomic="true"
+            >
+              <span className="pill">{featuredArticle.category}</span>
 
               <h2>{featuredArticle.title}</h2>
 
@@ -287,12 +384,60 @@ export default function DiscoverClient() {
             </div>
 
             <div className="featured-art">
-              <div className="feature-ring">
-                {featuredArticle.icon}
+              <div
+                className="featured-image-slide featured-slide"
+                key={`image-${featuredArticle.id}`}
+              >
+                <Image
+                  src={articleThumbnails[featuredArticle.id]}
+                  alt={featuredArticle.title}
+                  fill
+                  sizes="(max-width: 650px) calc(100vw - 64px), (max-width: 900px) calc(100vw - 80px), 460px"
+                  className="featured-thumbnail"
+                />
               </div>
-              <span className="feature-chip chip-a">1/2 + 1/2 = 1</span>
-              <span className="feature-chip chip-b">12:30</span>
-              <span className="feature-chip chip-c">3 × 4 = 12</span>
+              <div className="featured-image-overlay" aria-hidden="true" />
+              <div
+                className="featured-carousel-controls"
+                role="group"
+                aria-label="Featured article navigation"
+              >
+                <button
+                  className="featured-arrow"
+                  type="button"
+                  aria-label="Previous featured article"
+                  onClick={() => selectFeaturedArticle(featuredIndex - 1)}
+                >
+                  <ChevronLeft size={17} />
+                </button>
+
+                <div
+                  className="featured-dots"
+                  role="group"
+                  aria-label="Choose a featured article"
+                >
+                  {articles.map((article, index) => (
+                    <button
+                      className={`featured-dot${index === featuredIndex ? " active" : ""}`}
+                      key={article.id}
+                      type="button"
+                      aria-label={`Show article ${index + 1}: ${article.title}`}
+                      aria-pressed={index === featuredIndex}
+                      aria-controls={`featured-slide-${featuredArticle.id}`}
+                      onClick={() => selectFeaturedArticle(index)}
+                    />
+                  ))}
+                </div>
+
+                <button
+                  className="featured-arrow"
+                  type="button"
+                  aria-label="Next featured article"
+                  onClick={() => selectFeaturedArticle(featuredIndex + 1)}
+                >
+                  <ChevronRight size={17} />
+                </button>
+              </div>
             </div>
           </div>
         </section>
