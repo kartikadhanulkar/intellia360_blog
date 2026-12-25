@@ -183,10 +183,21 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
       );
     }
 
+    const colonMatch = part.match(/^([^:\n]{1,80}:)(\s*)([\s\S]*)$/);
+
+    if (colonMatch) {
+      return (
+        <>
+          <strong>{colonMatch[1]}</strong>
+          {colonMatch[2]}
+          {colonMatch[3]}
+        </>
+      );
+    }
+
     return part;
   });
 }
-
 function renderBody(body: string): ReactNode[] {
   const lines = body.split(/\r?\n/);
   const blocks: ReactNode[] = [];
@@ -503,18 +514,29 @@ export default function ArticleBody({ article }: { article: Article }) {
                   <h2>{section.heading}</h2>
 
                   {renderBody(section.body)}
+{section.bullets && (
+  <ul>
+    {section.bullets.map((bullet) => {
+      const colonIndex = bullet.indexOf(":");
 
-                  {section.bullets && (
-                    <ul>
-                      {section.bullets.map((bullet) => (
-                        <li key={bullet}>
-                          <CheckCircle2 size={16} />
-                          {bullet}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
+      return (
+        <li key={bullet}>
+          <CheckCircle2 size={16} />
+          <span>
+            {colonIndex !== -1 ? (
+              <>
+                <strong>{bullet.slice(0, colonIndex + 1)}</strong>
+                {bullet.slice(colonIndex + 1)}
+              </>
+            ) : (
+              bullet
+            )}
+          </span>
+        </li>
+      );
+    })}
+  </ul>
+)}
                   {section.closing && (
                     <p>{renderInline(section.closing, `closing-${index}`)}</p>
                   )}
@@ -566,13 +588,33 @@ export default function ArticleBody({ article }: { article: Article }) {
                 className={`article-card accent-${item.accent}`}
               >
                 <div className="article-art">
-                  <span className="art-orbit" />
-                  <span className="art-icon">{item.icon}</span>
-                  <span className="art-kicker">{item.category}</span>
-                  <span className="art-number">
-                    {String(item.id).padStart(2, "0")}
-                  </span>
-                </div>
+  <Image
+    src={
+      ({
+        1: "/images/articles/article_thumbnails/maths-understanding.png",
+        2: "/images/articles/article_thumbnails/maths-anxiety.png",
+        3: "/images/articles/article_thumbnails/coding-kids.png",
+        4: "/images/articles/article_thumbnails/singapore-maths.png",
+        5: "/images/articles/article_thumbnails/aeis-guide.png",
+        6: "/images/articles/article_thumbnails/ai-gamified-learning.png",
+        7: "/images/articles/article_thumbnails/maths-gaps.png",
+        8: "/images/articles/article_thumbnails/icant-not yet.png",
+        9: "/images/articles/article_thumbnails/ai-literacy.png",
+        10: "/images/articles/article_thumbnails/Singapore-%20curriculum.png",
+        11: "/images/articles/article_thumbnails/future-classroom.png",
+      } as Record<number, string>)[item.id]
+    }
+    alt={item.title}
+    fill
+    sizes="(max-width: 768px) 100vw, 50vw"
+    className="article-thumbnail"
+  />
+
+  <span className="art-kicker">{item.category}</span>
+  <span className="art-number">
+    {String(item.id).padStart(2, "0")}
+  </span>
+</div>
 
                 <div className="article-card-body">
                   <div className="card-meta">
