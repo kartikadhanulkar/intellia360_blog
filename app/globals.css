@@ -2089,10 +2089,22 @@ input {
   .article-grid {
     grid-template-columns: 1fr;
   }
+.article-art {
+  height: 195px;
+  position: relative;
+  overflow: hidden;
+}
 
-  .article-art {
-    height: 145px;
-  }
+.article-thumbnail {
+  object-fit: cover;
+  z-index: 0;
+}
+
+.art-kicker,
+.art-number {
+  position: relative;
+  z-index: 1;
+}
 
   .filter-row {
     margin-right: -17px;
