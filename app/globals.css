@@ -1631,17 +1631,9 @@ input {
 }
 
 .article-section-illustration {
-  position: relative;
-  isolation: isolate;
   margin: 34px 0 42px;
-}
-
-.article-section-illustration:before {
-  content: "";
-  position: absolute;
-  inset: 8% 10%;
-  z-index: -1;
-  background: radial-gradient(ellipse, rgba(59, 130, 246, .12), rgba(59, 130, 246, .04) 48%, transparent 76%);
+  overflow: hidden;
+  border-radius: 18px;
 }
 
 .article-section-illustration img {
@@ -1649,7 +1641,6 @@ input {
   width: 100%;
   height: auto;
   object-fit: contain;
-  mask-image: radial-gradient(ellipse 82% 76% at center, #000 65%, rgba(0, 0, 0, .92) 80%, rgba(0, 0, 0, .65) 92%, transparent 100%);
 }
 
 /* Try Card */
