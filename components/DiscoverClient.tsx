@@ -19,6 +19,20 @@ import { articles, categories } from "@/lib/articles";
 
 const intelliaPlayUrl = "https://intellia360.com/intelliaplay";
 
+const articleThumbnails: Record<number, string> = {
+  1: "/images/articles/article_thumbnails/maths-understanding.png",
+  2: "/images/articles/article_thumbnails/maths-anxiety.png",
+  3: "/images/articles/article_thumbnails/coding-kids.png",
+  4: "/images/articles/article_thumbnails/singapore-maths.png",
+  5: "/images/articles/article_thumbnails/aeis-guide.png",
+  6: "/images/articles/article_thumbnails/ai-gamified-learning.png",
+  7: "/images/articles/article_thumbnails/maths-gaps.png",
+  8: "/images/articles/article_thumbnails/icant-not yet.png",
+  9: "/images/articles/article_thumbnails/ai-literacy.png",
+  10: "/images/articles/article_thumbnails/Singapore-%20curriculum.png",
+  11: "/images/articles/article_thumbnails/future-classroom.png",
+};
+
 function ArticleCard({ a }: { a: (typeof articles)[number] }) {
   return (
     <Link
@@ -26,11 +40,18 @@ function ArticleCard({ a }: { a: (typeof articles)[number] }) {
       className={`article-card accent-${a.accent}`}
     >
       <div className="article-art">
-        <span className="art-orbit" />
-        <span className="art-icon">{a.icon}</span>
+        <Image
+          src={articleThumbnails[a.id]}
+          alt={a.title}
+          fill
+          sizes="(max-width: 760px) 100vw, 33vw"
+          className="article-thumbnail"
+        />
+
         <span className="art-kicker">
           {a.category.split("&")[0].trim()}
         </span>
+
         <span className="art-number">
           {String(a.id).padStart(2, "0")}
         </span>
