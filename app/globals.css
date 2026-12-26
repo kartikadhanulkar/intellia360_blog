@@ -1814,13 +1814,21 @@ input {
 }
 
 .article-hero-image {
-
-  object-fit: contain;
-  object-position: center;
-
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center center;
+  display: block;
 
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.75) 15%,
+    #000 38%,
+    #000 100%
+  );
+
+  mask-composite: intersect;
 }
 
 .article-hero-art span {
