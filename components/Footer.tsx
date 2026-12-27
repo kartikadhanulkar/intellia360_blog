@@ -76,7 +76,7 @@ export default function Footer() {
           aria-label="Intellia360 Blog home"
         >
           <Image
-            src="/intellia360-logo.jpeg"
+            src="/images/articles/Logo_intellia360/Intellia360%20logo.jpeg"
             alt="Intellia360"
             width={1344}
             height={756}
