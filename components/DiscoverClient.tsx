@@ -290,7 +290,7 @@ export default function DiscoverClient() {
                 {c.slug === "mathematics" ? (
                   <Image
                     className="category-thumbnail"
-                    src="/images/articles/categories/mathematics-and-learning-thumbnail.png"
+                    src="/images/articles/categories/01-math-blue (2).png"
                     alt=""
                     fill
                     quality={100}
