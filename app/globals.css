@@ -2741,7 +2741,7 @@ input {
   }
 }
 .category-card-image {
-  background-image: url("/images/articles/categories/parenting-child-development.png");
+  background-image: url("/images/articles/categories/02-parenting-pink (2).png");
   background-size: cover;
   background-position: 20% center;
   background-repeat: no-repeat;
@@ -2753,13 +2753,13 @@ input {
 }
 
 .category-card-ai {
-  background-image: url("/images/articles/categories/ai-coding-future-skills.png");
+  background-image: url("/images/articles/categories/03-ai-coding-violet (2).png");
 }
 
 .category-card-singapore {
-  background-image: url("/images/articles/categories/international-education-singapore.png");
+  background-image: url("/images/articles/categories/04-international-teal (2).png");
 }
 
 .category-card-future {
-  background-image: url("/images/articles/categories/thought-leadership-future-education.png");
+  background-image: url("/images/articles/categories/05-thought-leadership-amber.png");
 }
