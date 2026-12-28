@@ -13,11 +13,6 @@ import {
   Sparkles,
   Gamepad2,
   ChevronRight,
-  Hourglass,
-  Command,
-  Lightbulb,
-  Puzzle,
-  Sigma,
 } from "lucide-react";
 import { articles, categories } from "@/lib/articles";
 
@@ -136,100 +131,31 @@ export default function DiscoverClient() {
   return (
     <main>
       {/* HERO SECTION */}
-      <section className="discover-hero">
-        <div className="hero-copy">
-          <div className="eyebrow">
-            <Sparkles size={14} />
-            <span>THE INTELLIA360 DISCOVERY HUB</span>
-          </div>
-
-          <h1>
-            <span className="hero-heading-first">Curiosity is the</span>
-            <br />
-            <span className="hero-heading-second">start of everything.</span>
-          </h1>
-
-          <p>
-            Explore ideas, discover new skills and turn every
-            question into an opportunity to learn.
-          </p>
-
-          <div className="hero-buttons">
-            <a className="btn-primary" href="#articles">
-              Explore articles <ArrowUpRight size={17} />
-            </a>
-
-            <a className="btn-ghost" href={intelliaPlayUrl}>
-              <Gamepad2 size={17} /> Play & learn
-            </a>
-          </div>
-        </div>
-
-        <div className="hero-visual">
-          <div className="infinite-stage" aria-hidden="true">
-            <div className="orbit-ring orbit-ring-one" />
-            <div className="orbit-ring orbit-ring-two" />
-            <span className="orbit-node node-one" />
-            <span className="orbit-node node-two" />
-            <span className="orbit-node node-three" />
-            <span className="hero-planet" />
-            <Sigma
-              className="hero-decoration hero-decoration-sigma"
-              size={30}
-            />
-            <Lightbulb
-              className="hero-decoration hero-decoration-lightbulb"
-              size={32}
-            />
-            <Puzzle
-              className="hero-decoration hero-decoration-puzzle"
-              size={34}
-            />
-            <Sparkles
-              className="hero-decoration hero-decoration-sparkle"
-              size={24}
-            />
-            <span className="hero-math-symbol math-symbol-two">2</span>
-            <span className="hero-math-symbol math-symbol-times">×</span>
-            <span className="hero-math-symbol math-symbol-three">3</span>
-            <div className="infinity-card">
-              <span className="infinity-symbol">∞</span>
-              <span className="infinity-label">Infinite Learning</span>
-            </div>
-          </div>
-
-          <div className="feature-cards">
-            <div className="feature-card feature-card-think">
-              <span className="feature-icon feature-icon-blue" aria-hidden="true">
-                <Hourglass size={20} />
-              </span>
-              <div>
-                <b>Think deeper</b>
-                <small>Math & discovery</small>
-              </div>
-            </div>
-
-            <div className="feature-card feature-card-build">
-              <span className="feature-icon feature-icon-purple" aria-hidden="true">
-                <Command size={20} />
-              </span>
-              <div>
-                <b>Build tomorrow</b>
-                <small>AI & future skills</small>
-              </div>
-            </div>
-
-            <div className="feature-card feature-card-play">
-              <span className="feature-icon feature-icon-orange" aria-hidden="true">
-                <Sparkles size={20} />
-              </span>
-              <div>
-                <b>Learn by playing</b>
-                <small>Challenges & games</small>
-              </div>
-            </div>
-          </div>
-        </div>
+      <section className="discover-hero" aria-labelledby="discover-hero-title">
+        <h1 className="discover-hero-title" id="discover-hero-title">
+          Curiosity is the start of everything.
+        </h1>
+        <Image
+          src="/images/articles/discover/discover-learning-hero.jpeg"
+          alt="Intellia360 chalkboard learning diagram connecting mathematics, future skills, and learning through play."
+          width={1344}
+          height={756}
+          priority
+          sizes="(max-width: 650px) calc(100vw - 28px), (max-width: 900px) calc(100vw - 48px), 92vw"
+          className="discover-hero-image"
+        />
+        <a
+          className="discover-hero-action discover-hero-action-primary"
+          href="#categories"
+        >
+          Explore articles <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
+        <a
+          className="discover-hero-action discover-hero-action-secondary"
+          href={intelliaPlayUrl}
+        >
+          <Gamepad2 size={17} aria-hidden="true" /> Play &amp; learn
+        </a>
       </section>
 
       {/* CATEGORIES */}
