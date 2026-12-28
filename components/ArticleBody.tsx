@@ -497,33 +497,53 @@ function renderBody(body: string): ReactNode[] {
   return blocks;
 }
 
+const cubeFaces = ["front", "back", "right", "left", "top", "bottom"];
+const triangleSides = ["front", "side-left", "side-right"];
+
+const mathSymbols = [
+  ["plus", "+"], ["times", "×"], ["divide", "÷"], ["root", "√"], ["pi", "π"],
+  ["integral", "∫"], ["sigma", "Σ"], ["infinity", "∞"], ["theta", "θ"],
+  ["power", "x²"], ["minus", "−"], ["percent", "%"],
+];
+
+const shapes = [
+  "wire-cube decor-wire-one", "wire-cube decor-wire-two",
+  "sphere decor-sphere-one", "sphere decor-sphere-two",
+  "square decor-square-one", "square decor-square-two",
+  "graph decor-graph-one", "graph decor-graph-two",
+  "axis decor-axis-one", "axis decor-axis-two",
+  "orbit decor-orbit-one", "orbit decor-orbit-two",
+  "dots decor-dots-one", "dots decor-dots-two",
+];
+
+const articleThumbnails: Record<number, string> = {
+  1: "/images/articles/article_thumbnails/maths-understanding.png",
+  2: "/images/articles/article_thumbnails/maths-anxiety.png",
+  3: "/images/articles/article_thumbnails/coding-kids.png",
+  4: "/images/articles/article_thumbnails/singapore-maths.png",
+  5: "/images/articles/article_thumbnails/aeis-guide.png",
+  6: "/images/articles/article_thumbnails/ai-gamified-learning.png",
+  7: "/images/articles/article_thumbnails/maths-gaps.png",
+  8: "/images/articles/article_thumbnails/icant-not yet.png",
+  9: "/images/articles/article_thumbnails/ai-literacy.png",
+  10: "/images/articles/article_thumbnails/Singapore-%20curriculum.png",
+  11: "/images/articles/article_thumbnails/future-classroom.png",
+};
+
 export default function ArticleBody({ article }: { article: Article }) {
-  const relatedArticles = articles
-    .filter(
-      (item) =>
-        item.slug !== article.slug &&
-        item.categorySlug === article.categorySlug
-    )
-    .slice(0, 2);
-
-  const fallbackArticles = articles
-    .filter((item) => item.slug !== article.slug)
-    .slice(0, 2);
-
-  const recommendations =
-    relatedArticles.length >= 2 ? relatedArticles : fallbackArticles;
+  const others = articles.filter((item) => item.slug !== article.slug);
+  const related = others.filter((item) => item.categorySlug === article.categorySlug);
+  const recommendations = (related.length >= 2 ? related : others).slice(0, 2);
 
   const hasFinalThoughts = article.sections.some(
     (section) => section.heading.trim().toLowerCase() === "final thoughts"
   );
   const articleVideo = articleVideos[article.slug];
-
   const articleHeroImage = articleHeroImages[article.slug];
-  const renderArticleCta = () => (
-    article.ctaHeading &&
-    article.ctas &&
-    article.ctas.length > 0 && (
-    <div className={`game-card${articleVideo ? " game-card-with-video" : ""}`}>
+
+  const renderArticleCta = () =>
+    article.ctaHeading && article.ctas && article.ctas.length > 0 && (
+      <div className={`game-card${articleVideo ? " game-card-with-video" : ""}`}>
         <div className="game-card-copy">
           <span className="eyebrow">CONTINUE YOUR LEARNING</span>
           <h2>{article.ctaHeading}</h2>
@@ -558,19 +578,45 @@ export default function ArticleBody({ article }: { article: Article }) {
           </div>
         )}
       </div>
-    )
-  );
+    );
 
   return (
     <main className="article-page">
       <div className="article-breadcrumb">
         <Link href="/discover">Blog</Link>
         <span>/</span>
-        <Link href={`/category/${article.categorySlug}`}>
-          {article.category}
-        </Link>
+        <Link href={`/category/${article.categorySlug}`}>{article.category}</Link>
         <span>/</span>
         <span>Article {String(article.id).padStart(2, "0")}</span>
+      </div>
+
+      <div className="article-floating-decor" aria-hidden="true">
+        {["one", "two", "three"].map((name) => (
+          <span key={name} className={`decor-cube decor-cube-${name}`}>
+            {cubeFaces.map((face) => (
+              <i key={face} className={`cube-face cube-${face}`} />
+            ))}
+          </span>
+        ))}
+
+        {["one", "two"].map((name) => (
+          <span key={name} className={`decor-triangle decor-triangle-${name}`}>
+            {triangleSides.map((side) => (
+              <i key={side} className={`triangle-${side}`} />
+            ))}
+          </span>
+        ))}
+
+        {mathSymbols.map(([name, symbol]) => (
+          <span key={name} className={`decor-math decor-${name}`}>{symbol}</span>
+        ))}
+
+        {shapes.map((shape) => (
+          <span key={shape} className={`decor-${shape}`} />
+        ))}
+
+        <span className="decor-formula decor-formula-one">a² + b² = c²</span>
+        <span className="decor-formula decor-formula-two">E = mc²</span>
       </div>
 
       <header
@@ -621,202 +667,191 @@ export default function ArticleBody({ article }: { article: Article }) {
         </div>
       </header>
 
-      <div className="article-layout">
-        <aside className="article-aside">
-          <div className="aside-box">
-            <b>
-              <BookOpen size={16} /> In this article
-            </b>
+      <div className="book-page">
+        <div className="article-layout">
+          <aside className="article-aside">
+            <div className="aside-box">
+              <b>
+                <BookOpen size={16} /> In this article
+              </b>
 
-            {article.sections.map((section, index) => (
-              <a key={section.heading} href={`#section-${index}`}>
-                {section.heading}
-              </a>
-            ))}
-          </div>
-        </aside>
+              {article.sections.map((section, index) => (
+                <a key={section.heading} href={`#section-${index}`}>
+                  {section.heading}
+                </a>
+              ))}
+            </div>
+          </aside>
 
-        <article className="article-content">
-          <div className="article-intro">
-            <span className="dropcap">{article.intro[0]}</span>
-            {article.intro.slice(1)}
-          </div>
-
-          {article.sections.map((section, index) => {
-            const illustration =
-              articleSectionIllustrations[article.slug]?.[section.heading];
-
-            return (
-              <div key={section.heading}>
-                {article.ctaPosition === "before-final-thoughts" &&
-                  section.heading.trim().toLowerCase() === "final thoughts" &&
-                  renderArticleCta()}
-
-                <section id={`section-${index}`} className="content-section">
-                  <span className="section-index">
-                    {String(index + 1).padStart(2, "0")} / EXPLORE
-                  </span>
-
-                  <h2>{section.heading}</h2>
-
-                  {renderBody(section.body)}
-{section.bullets && (
-  <ul>
-    {section.bullets.map((bullet) => {
-      const colonIndex = bullet.indexOf(":");
-
-      return (
-        <li key={bullet}>
-          <CheckCircle2 size={16} />
-          <span>
-            {colonIndex !== -1 ? (
-              <>
-                <strong>{bullet.slice(0, colonIndex + 1)}</strong>
-                {bullet.slice(colonIndex + 1)}
-              </>
-            ) : (
-              bullet
-            )}
-          </span>
-        </li>
-      );
-    })}
-  </ul>
-)}
-                  {section.closing && (
-                    <p>{renderInline(section.closing, `closing-${index}`)}</p>
-                  )}
-                </section>
-
-                {illustration && (
-                  <figure className="article-section-illustration">
-                    <Image
-                      src={illustration.src}
-                      alt={illustration.alt}
-                      width={1344}
-                      height={756}
-                      quality={100}
-                      sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1120px) 65vw, 720px"
-                    />
-                  </figure>
-                )}
-              </div>
-            );
-          })}
-
-          {article.ctaPosition !== "before-final-thoughts" || !hasFinalThoughts
-            ? renderArticleCta()
-            : null}
-        </article>
-      </div>
-
-      {recommendations.length > 0 && (
-        <section className="section-wrap">
-          <div className="section-heading">
-            <div>
-              <div className="eyebrow">CONTINUE YOUR DISCOVERY</div>
-              <h2>
-                Read <span>next.</span>
-              </h2>
-              <p>Explore more ideas and keep learning.</p>
+          <article className="article-content">
+            <div className="article-intro">
+              <span className="dropcap">{article.intro[0]}</span>
+              {article.intro.slice(1)}
             </div>
 
-            <Link href="/discover" className="text-link">
-              All articles <ArrowUpRight size={16} />
-            </Link>
-          </div>
+            {article.sections.map((section, index) => {
+              const illustration =
+                articleSectionIllustrations[article.slug]?.[section.heading];
 
-          <div className="article-grid">
-            {recommendations.map((item) => (
-              <Link
-                key={item.slug}
-                href={`/articles/${item.slug}`}
-                className={`article-card accent-${item.accent}`}
-              >
-                <div className="article-art">
-  <Image
-    src={
-      ({
-        1: "/images/articles/article_thumbnails/maths-understanding.png",
-        2: "/images/articles/article_thumbnails/maths-anxiety.png",
-        3: "/images/articles/article_thumbnails/coding-kids.png",
-        4: "/images/articles/article_thumbnails/singapore-maths.png",
-        5: "/images/articles/article_thumbnails/aeis-guide.png",
-        6: "/images/articles/article_thumbnails/ai-gamified-learning.png",
-        7: "/images/articles/article_thumbnails/maths-gaps.png",
-        8: "/images/articles/article_thumbnails/icant-not yet.png",
-        9: "/images/articles/article_thumbnails/ai-literacy.png",
-        10: "/images/articles/article_thumbnails/Singapore-%20curriculum.png",
-        11: "/images/articles/article_thumbnails/future-classroom.png",
-      } as Record<number, string>)[item.id]
-    }
-    alt={item.title}
-    fill
-    sizes="(max-width: 768px) 100vw, 50vw"
-    className="article-thumbnail"
-  />
+              return (
+                <div key={section.heading}>
+                  {article.ctaPosition === "before-final-thoughts" &&
+                    section.heading.trim().toLowerCase() === "final thoughts" &&
+                    renderArticleCta()}
 
-  <span className="art-kicker">{item.category}</span>
-  <span className="art-number">
-    {String(item.id).padStart(2, "0")}
-  </span>
-</div>
+                  <section id={`section-${index}`} className="content-section">
+                    <span className="section-index">
+                      {String(index + 1).padStart(2, "0")} / EXPLORE
+                    </span>
 
-                <div className="article-card-body">
-                  <div className="card-meta">
-                    <span>{item.category}</span>
-                    <span>
-                      <Clock3 size={13} />
-                      {item.readTime}
+                    <h2>{section.heading}</h2>
+
+                    {renderBody(section.body)}
+
+                    {section.bullets && (
+                      <ul>
+                        {section.bullets.map((bullet) => {
+                          const colonIndex = bullet.indexOf(":");
+
+                          return (
+                            <li key={bullet}>
+                              <CheckCircle2 size={16} />
+                              <span>
+                                {colonIndex !== -1 ? (
+                                  <>
+                                    <strong>{bullet.slice(0, colonIndex + 1)}</strong>
+                                    {bullet.slice(colonIndex + 1)}
+                                  </>
+                                ) : (
+                                  bullet
+                                )}
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+
+                    {section.closing && (
+                      <p>{renderInline(section.closing, `closing-${index}`)}</p>
+                    )}
+                  </section>
+
+                  {illustration && (
+                    <figure className="article-section-illustration">
+                      <Image
+                        src={illustration.src}
+                        alt={illustration.alt}
+                        width={1344}
+                        height={756}
+                        quality={100}
+                        sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1120px) 65vw, 720px"
+                      />
+                    </figure>
+                  )}
+                </div>
+              );
+            })}
+
+            {article.ctaPosition !== "before-final-thoughts" || !hasFinalThoughts
+              ? renderArticleCta()
+              : null}
+          </article>
+        </div>
+
+        {recommendations.length > 0 && (
+          <section className="section-wrap">
+            <div className="section-heading">
+              <div>
+                <div className="eyebrow">CONTINUE YOUR DISCOVERY</div>
+                <h2>
+                  Read <span>next.</span>
+                </h2>
+                <p>Explore more ideas and keep learning.</p>
+              </div>
+
+              <Link href="/discover" className="text-link">
+                All articles <ArrowUpRight size={16} />
+              </Link>
+            </div>
+
+            <div className="article-grid">
+              {recommendations.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/articles/${item.slug}`}
+                  className={`article-card accent-${item.accent}`}
+                >
+                  <div className="article-art">
+                    <Image
+                      src={articleThumbnails[item.id]}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="article-thumbnail"
+                    />
+                    <span className="art-kicker">{item.category}</span>
+                    <span className="art-number">
+                      {String(item.id).padStart(2, "0")}
                     </span>
                   </div>
 
-                  <h3>{item.title}</h3>
-                  <p>{item.excerpt}</p>
+                  <div className="article-card-body">
+                    <div className="card-meta">
+                      <span>{item.category}</span>
+                      <span>
+                        <Clock3 size={13} />
+                        {item.readTime}
+                      </span>
+                    </div>
 
-                  <span className="read-link">
-                    Read article <ArrowUpRight size={16} />
-                  </span>
-                </div>
-              </Link>
-            ))}
+                    <h3>{item.title}</h3>
+                    <p>{item.excerpt}</p>
+
+                    <span className="read-link">
+                      Read article <ArrowUpRight size={16} />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className="article-end-cta">
+          <span className="eyebrow">ONE DISCOVERY LEADS TO ANOTHER</span>
+
+          <h2>
+            Where will your curiosity
+            <br />
+            <span>take you next?</span>
+          </h2>
+
+          <p>
+            Keep exploring with Intellia360. Discover new learning
+            experiences and turn curiosity into meaningful skills.
+          </p>
+
+          <div className="cta-row">
+            <a
+              href="https://intellia360.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+            >
+              Explore Intellia360 <ArrowUpRight size={17} />
+            </a>
+
+            <Link href="/discover" className="btn-outline">
+              Explore more articles
+            </Link>
           </div>
-        </section>
-      )}
 
-      <section className="article-end-cta">
-        <span className="eyebrow">ONE DISCOVERY LEADS TO ANOTHER</span>
-
-        <h2>
-          Where will your curiosity
-          <br />
-          <span>take you next?</span>
-        </h2>
-
-        <p>
-          Keep exploring with Intellia360. Discover new learning
-          experiences and turn curiosity into meaningful skills.
-        </p>
-
-        <div className="cta-row">
-          <a
-            href="https://intellia360.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary"
-          >
-            Explore Intellia360 <ArrowUpRight size={17} />
-          </a>
-
-          <Link href="/discover" className="btn-outline">
-            Explore more articles
+          <Link href="/discover" className="back-link">
+            <ArrowLeft size={15} /> Back to all articles
           </Link>
-        </div>
-
-        <Link href="/discover" className="back-link">
-          <ArrowLeft size={15} /> Back to all articles
-        </Link>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }

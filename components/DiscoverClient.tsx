@@ -249,7 +249,8 @@ export default function DiscoverClient() {
         </div>
 
         <div className="category-grid">
-          {categories.map((c) => {
+  <div className="category-track">
+          {[...categories, ...categories].map((c, index) => {
             const count = articles.filter(
               (a) => a.categorySlug === c.slug
             ).length;
@@ -263,7 +264,9 @@ export default function DiscoverClient() {
 
             return (
               <button
-                key={c.slug}
+                key={`${c.slug}-${index}`}
+               tabIndex={index >= categories.length ? -1 : 0}
+                aria-hidden={index >= categories.length ? true : undefined}
                 onClick={() => {
                   setActive(c.slug);
                   document
@@ -272,8 +275,8 @@ export default function DiscoverClient() {
                 }}
                 className={`category-card cat-${c.color}${
                   c.slug === "mathematics"
-                    ? " category-card-with-thumbnail"
-                    : ""
+                     ? " category-card-mathematics"
+                     : ""
                 }${
                   hasCategoryImage ? " category-card-image" : ""
                 }${c.slug === "ai-coding" ? " category-card-ai" : ""}${
@@ -287,16 +290,7 @@ export default function DiscoverClient() {
                     : undefined
                 }
               >
-                {c.slug === "mathematics" ? (
-                  <Image
-                    className="category-thumbnail"
-                    src="/images/articles/categories/01-math-blue (2).png"
-                    alt=""
-                    fill
-                    quality={100}
-                    sizes="(max-width: 760px) 100vw, 33vw"
-                  />
-                ) : (
+                {c.slug === "mathematics" ? null : (
                   <>
                     {hasCategoryImage ? (
                       <span className="category-image-full" />
@@ -310,8 +304,12 @@ export default function DiscoverClient() {
                   </>
                 )}
 
-                <b>{c.name}</b>
-                <small>{c.description}</small>
+                {c.slug !== "mathematics" && (
+  <>
+    <b>{c.name}</b>
+    <small>{c.description}</small>
+  </>
+)}
 
                 <span className="category-arrow">
                   <ChevronRight size={17} />
@@ -319,8 +317,9 @@ export default function DiscoverClient() {
               </button>
             );
           })}
-        </div>
-      </section>
+              </div>
+    </div>
+  </section>
 
       {/* FEATURED ARTICLE */}
       {featuredArticle && (
