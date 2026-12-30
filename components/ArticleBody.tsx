@@ -264,6 +264,14 @@ const articleVideos: Record<string, { title: string; id: string }> = {
     title: "Discover a Smarter Way to Learn with Intellia!",
     id: "Fxcp481F7VQ",
   },
+    "coding-for-kids-before-13": {
+    title: "Teacher Testimonials",
+    id: "85nPHfphECs",
+  },
+  "aeis-exam-preparation-guide": {
+    title: "Start Your Own AI-Powered Learning Centre",
+    id: "6hyYVLv8hzY",
+  },
 };
 
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
@@ -548,9 +556,6 @@ export default function ArticleBody({ article }: { article: Article }) {
           <span className="eyebrow">CONTINUE YOUR LEARNING</span>
           <h2>{article.ctaHeading}</h2>
 
-          {article.ctaBody && (
-            <p>{renderInline(article.ctaBody, "article-cta-body")}</p>
-          )}
 
           <div className="cta-row">
             {article.ctas.map((cta) => (
@@ -698,6 +703,9 @@ export default function ArticleBody({ article }: { article: Article }) {
                   {article.ctaPosition === "before-final-thoughts" &&
                     section.heading.trim().toLowerCase() === "final thoughts" &&
                     renderArticleCta()}
+                      {article.ctaBody && (
+                     <p>{renderInline(article.ctaBody, "article-cta-body")}</p>
+                                )}
 
                   <section id={`section-${index}`} className="content-section">
                     <span className="section-index">
