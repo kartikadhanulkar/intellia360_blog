@@ -2533,9 +2533,17 @@ input {
   }
 
   .category-grid {
-  overflow: hidden;
-  padding: 10px 0 18px;
-}
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 0 18px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .category-grid::-webkit-scrollbar {
+    display: none;
+  }
 
 .category-track {
   gap: 12px;
@@ -2543,11 +2551,11 @@ input {
 }
 
 .category-card {
-  flex: 0 0 290px;
-  width: 290px;
-  height: 215px;
-  min-height: 215px;
-  aspect-ratio: auto;
+  flex: 0 0 min(290px, calc(100vw - 90px));
+  width: min(290px, calc(100vw - 90px));
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 290 / 215;
   padding: 15px;
 }
 
@@ -3258,62 +3266,87 @@ input {
   animation: discover-hero-enter 700ms cubic-bezier(.2, .75, .25, 1) both;
 }
 
+.discover-hero-actions {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
 .discover-hero-action {
   position: absolute;
   z-index: 1;
   top: 74.3%;
-  height: 7%;
-  min-width: 44px;
+  min-width: 130px;
   min-height: 44px;
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(4px, .5vw, 8px);
-  padding: 0 clamp(4px, .8vw, 12px);
-  border-radius: 12px;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 14px;
   color: #fff;
-  font-size: clamp(8px, 1vw, 14px);
+  font-size: clamp(12px, 1vw, 14px);
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
   text-decoration: none;
-  transition: filter 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  pointer-events: auto;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease,
+    transform 180ms ease;
 }
 
 .discover-hero-action-primary {
   left: 6.25%;
-  width: 14.5%;
+  width: clamp(142px, 12vw, 160px);
   border: 1px solid rgba(255, 255, 255, .16);
-  background: linear-gradient(105deg, #3176f3, #2563eb);
-  box-shadow: 0 5px 16px rgba(37, 99, 235, .28);
+  background: linear-gradient(110deg, #3b82f6 0%, #2563eb 58%, #1d4ed8 100%);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, .34), inset 0 1px 0 rgba(255, 255, 255, .2);
 }
 
 .discover-hero-action-secondary {
-  left: 21.9%;
-  width: 12.5%;
-  border: 1px solid rgba(226, 232, 240, .7);
-  background: rgba(15, 23, 42, .94);
+  left: calc(6.25% + clamp(142px, 12vw, 160px) + 10px);
+  width: clamp(130px, 11vw, 148px);
+  border-color: rgba(167, 139, 250, .72);
+  background: linear-gradient(135deg, rgba(15, 23, 42, .96), rgba(49, 46, 129, .82));
+  box-shadow: 0 7px 20px rgba(15, 23, 42, .24), inset 0 1px 0 rgba(191, 219, 254, .12);
 }
 
 .discover-hero-action svg {
-  width: clamp(10px, 1.2vw, 17px);
-  height: auto;
+  width: 17px;
+  height: 17px;
   flex: none;
 }
 
 .discover-hero-action:focus-visible {
-  outline: 3px solid #FDE68A;
-  outline-offset: 3px;
-  box-shadow: 0 0 20px rgba(125, 211, 252, .42);
+  outline: 3px solid #bfdbfe;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px rgba(59, 130, 246, .28), 0 8px 24px rgba(15, 23, 42, .3);
 }
 
 @media (hover: hover) {
-  .discover-hero-action:hover {
+  .discover-hero-action-primary:hover {
     transform: translateY(-2px);
     filter: brightness(1.12);
-    box-shadow: inset 0 0 0 2px rgba(186, 230, 253, .65), 0 6px 20px rgba(56, 189, 248, .2);
+    box-shadow: 0 12px 28px rgba(37, 99, 235, .46), inset 0 1px 0 rgba(255, 255, 255, .26);
   }
+
+  .discover-hero-action-secondary:hover {
+    transform: translateY(-2px);
+    border-color: rgba(196, 181, 253, .96);
+    background: linear-gradient(135deg, rgba(30, 41, 59, .98), rgba(67, 56, 202, .88));
+    box-shadow: 0 10px 24px rgba(79, 70, 229, .3), inset 0 1px 0 rgba(224, 231, 255, .18);
+  }
+}
+
+.discover-hero-action:active {
+  transform: translateY(0) scale(.98);
 }
 
 @keyframes discover-hero-enter {
@@ -3354,23 +3387,49 @@ input {
     border-radius: 24px;
   }
 
+  .category-card-mathematics {
+    flex-basis: min(290px, calc(100vw - 90px));
+    width: min(290px, calc(100vw - 90px));
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 290 / 215;
+  }
+
+  .discover-hero-actions {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 16px 18px;
+    pointer-events: auto;
+  }
+
   .discover-hero-action {
-    font-size: clamp(5.5px, 1.55vw, 7px);
-    gap: 3px;
-    padding: 0 3px;
+    position: relative;
+    top: auto;
+    left: auto;
+    flex: 1 1 130px;
+    max-width: 170px;
+    min-width: 0;
+    min-height: 44px;
+    gap: 5px;
+    padding: 0 6px;
+    font-size: clamp(12px, 3.5vw, 13.5px);
   }
 
   .discover-hero-action-primary {
-    width: 19%;
+    width: auto;
   }
 
   .discover-hero-action-secondary {
-    left: 27%;
-    width: 18%;
+    width: auto;
   }
 
   .discover-hero-action svg {
-    width: clamp(8px, 2.2vw, 10px);
+    width: 16px;
+    height: 16px;
   }
 }
 
