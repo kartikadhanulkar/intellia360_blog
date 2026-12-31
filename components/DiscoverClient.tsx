@@ -144,18 +144,20 @@ export default function DiscoverClient() {
           sizes="(max-width: 650px) calc(100vw - 28px), (max-width: 900px) calc(100vw - 48px), 92vw"
           className="discover-hero-image"
         />
-        <a
-          className="discover-hero-action discover-hero-action-primary"
-          href="#categories"
-        >
-          Explore articles <ArrowUpRight size={17} aria-hidden="true" />
-        </a>
-        <a
-          className="discover-hero-action discover-hero-action-secondary"
-          href={intelliaPlayUrl}
-        >
-          <Gamepad2 size={17} aria-hidden="true" /> Play &amp; learn
-        </a>
+        <div className="discover-hero-actions">
+          <a
+            className="discover-hero-action discover-hero-action-primary"
+            href="#categories"
+          >
+            Explore Articles <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+          <a
+            className="discover-hero-action discover-hero-action-secondary"
+            href={intelliaPlayUrl}
+          >
+            <Gamepad2 size={17} aria-hidden="true" /> Play &amp; Learn
+          </a>
+        </div>
       </section>
 
       {/* CATEGORIES */}
